@@ -1,0 +1,1042 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "LUMAE V4 read-only storage investigation (zero deletions performed)",
+  "root": "research_outputs",
+  "summary_by_classification": {
+    "PROTECTED": {
+      "count": 15,
+      "files": 44293,
+      "size_mb": 816.012
+    },
+    "CLEANUP CANDIDATE": {
+      "count": 43,
+      "files": 71796,
+      "size_mb": 201.873
+    },
+    "LIKELY EPHEMERAL": {
+      "count": 12,
+      "files": 27324,
+      "size_mb": 97.014
+    }
+  },
+  "entries": [
+    {
+      "name": "d1000_agent_20261104_01",
+      "path": "research_outputs/d1000_agent_20261104_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 120463227,
+      "size_mb": 114.883,
+      "file_count": 2496,
+      "reference_count": 17,
+      "references_sample": [
+        "data_process/test450/test300.py",
+        "data_process/test450/test378.py",
+        "data_process/tests/test_d1000_agent_run.py",
+        "research_outputs\\d1000_agent_20261104_01\\AGENT_RESUME.md",
+        "research_outputs\\d1000_agent_20261104_01\\feature_validation.json",
+        "research_outputs\\d1000_agent_20261104_01\\historical_feature_materialization_progress.json",
+        "research_outputs\\d1000_agent_20261104_01\\targeted_tests.json",
+        "research_outputs\\d1000_agent_20261104_01\\unified_feature_manifest.json",
+        "research_outputs\\d1500_agent_20261106_01\\new_feature_manifest.json",
+        "research_outputs\\d1500_colab_audit_20261110_01\\d1500_colab_upload_plan.md"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1000_agent_browser_regression_20261105",
+      "path": "research_outputs/d1000_agent_browser_regression_20261105",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1297,
+      "size_mb": 0.001,
+      "file_count": 6,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_combined_regression_20261105",
+      "path": "research_outputs/d1000_agent_combined_regression_20261105",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 3764461,
+      "size_mb": 3.59,
+      "file_count": 2922,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_driven_current_tests",
+      "path": "research_outputs/d1000_agent_driven_current_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 3722,
+      "size_mb": 0.004,
+      "file_count": 27,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_driven_final_tests",
+      "path": "research_outputs/d1000_agent_driven_final_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 3706,
+      "size_mb": 0.004,
+      "file_count": 27,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_driven_tests",
+      "path": "research_outputs/d1000_agent_driven_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 2662,
+      "size_mb": 0.003,
+      "file_count": 20,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_feature_binding_tests",
+      "path": "research_outputs/d1000_agent_feature_binding_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 62441,
+      "size_mb": 0.06,
+      "file_count": 54,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_final_regression_20261105",
+      "path": "research_outputs/d1000_agent_final_regression_20261105",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 138782,
+      "size_mb": 0.132,
+      "file_count": 90,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_real_runner_regression_20261105",
+      "path": "research_outputs/d1000_agent_real_runner_regression_20261105",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1740284,
+      "size_mb": 1.66,
+      "file_count": 68,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_agent_regression_20261105",
+      "path": "research_outputs/d1000_agent_regression_20261105",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 3625325,
+      "size_mb": 3.457,
+      "file_count": 2832,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_autofix_20261104_01",
+      "path": "research_outputs/d1000_autofix_20261104_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 17426197,
+      "size_mb": 16.619,
+      "file_count": 3583,
+      "reference_count": 3,
+      "references_sample": [
+        "research_outputs\\d1000_autofix_20261104_01\\execution_manifest.json",
+        "research_outputs\\d1000_autofix_20261104_01\\final_report.md",
+        "scripts/d1000_auto_backend_check.py"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1000_autofix_test_tmp",
+      "path": "research_outputs/d1000_autofix_test_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1325,
+      "size_mb": 0.001,
+      "file_count": 10,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "d1000_fasttrack_20261104_01",
+      "path": "research_outputs/d1000_fasttrack_20261104_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 30649704,
+      "size_mb": 29.23,
+      "file_count": 6585,
+      "reference_count": 14,
+      "references_sample": [
+        "data_process/tests/test_d1000_agent_run.py",
+        "research_outputs\\d1000_agent_20261104_01\\feature_validation.json",
+        "research_outputs\\d1000_agent_20261104_01\\new_feature_manifest.json",
+        "research_outputs\\d1000_agent_20261104_01\\unified_feature_manifest.json",
+        "research_outputs\\d1000_autofix_20261104_01\\auto_annotation_smoke_results.json",
+        "research_outputs\\d1000_autofix_20261104_01\\final_report.md",
+        "research_outputs\\d1000_fasttrack_20261104_01\\COLAB_HANDOFF.md",
+        "research_outputs\\d1000_fasttrack_20261104_01\\checkpoint_manifest.json",
+        "research_outputs\\d1000_fasttrack_20261104_01\\feature_validation.json",
+        "research_outputs\\d1000_fasttrack_20261104_01\\final_report.md"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1500_agent_20261106_01",
+      "path": "research_outputs/d1500_agent_20261106_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 85605477,
+      "size_mb": 81.64,
+      "file_count": 10095,
+      "reference_count": 14,
+      "references_sample": [
+        "data_process/test450/release.py",
+        "data_process/test450/test300.py",
+        "data_process/test450/test378.py",
+        "docs/reproducibility/d1500_test450_initial_audit.md",
+        "research_outputs\\d1500_agent_20261106_01\\AGENT_RESUME.md",
+        "research_outputs\\d1500_agent_20261106_01\\feature_validation.json",
+        "research_outputs\\d1500_colab_audit_20261110_01\\d1500_colab_upload_plan.md",
+        "research_outputs\\d1500_split_freeze_20261110_01\\split_integrity_report.json",
+        "research_outputs\\d1500_split_freeze_20261110_01\\split_manifest.json",
+        "research_outputs\\d1500_test300_ai_v1\\DRIVE_UPLOAD_MANIFEST.json"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1500_colab_audit_20261110_01",
+      "path": "research_outputs/d1500_colab_audit_20261110_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 3842375,
+      "size_mb": 3.664,
+      "file_count": 3,
+      "reference_count": 6,
+      "references_sample": [
+        "data_process/test450/parent.py",
+        "data_process/test450/test378.py",
+        "docs/reproducibility/d1500_test450_initial_audit.md",
+        "research_outputs\\d1500_split_freeze_20261110_01\\split_integrity_report.json",
+        "research_outputs\\d1500_test378_ai_v1\\DRIVE_ARTIFACT_INVENTORY.json",
+        "research_outputs\\d1500_test378_ai_v1\\DRIVE_UPLOAD_AUDIT.md"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1500_split_freeze_20261110_01",
+      "path": "research_outputs/d1500_split_freeze_20261110_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 9250274,
+      "size_mb": 8.822,
+      "file_count": 9,
+      "reference_count": 3,
+      "references_sample": [
+        "data_process/test450/parent.py",
+        "docs/reproducibility/d1500_test450_initial_audit.md",
+        "research_outputs\\d1500_split_freeze_20261110_01\\split_manifest.json"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1500_test300_ai_v1",
+      "path": "research_outputs/d1500_test300_ai_v1",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 12752740,
+      "size_mb": 12.162,
+      "file_count": 22,
+      "reference_count": 7,
+      "references_sample": [
+        "data_process/test450/test300.py",
+        "data_process/test450/test378.py",
+        "data_process/tests/test_test300.py",
+        "data_process/tests/test_test378.py",
+        "research_outputs\\d1500_test300_ai_v1\\COLAB_RUNBOOK.md",
+        "research_outputs\\d1500_test300_ai_v1\\DRIVE_UPLOAD_MANIFEST.json",
+        "research_outputs\\d1500_test378_ai_v1\\LOCAL_ARTIFACT_INVENTORY.json"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1500_test378_ai_v1",
+      "path": "research_outputs/d1500_test378_ai_v1",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 16501105,
+      "size_mb": 15.737,
+      "file_count": 32,
+      "reference_count": 7,
+      "references_sample": [
+        "Source Code/SOURCE_CODE_PACKAGE_MANIFEST.json",
+        "data_process/test450/test378.py",
+        "data_process/tests/test_test378.py",
+        "dataset-report.md",
+        "research_outputs\\d1500_test378_ai_v1\\COLAB_RUNBOOK.md",
+        "research_outputs\\d1500_test378_ai_v1\\DRIVE_UPLOAD_MANIFEST.json",
+        "research_outputs\\d1500_test378_ai_v1\\UPLOAD_CHECKLIST.md"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "d1500_test450_ai_v1",
+      "path": "research_outputs/d1500_test450_ai_v1",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 456917045,
+      "size_mb": 435.75,
+      "file_count": 15948,
+      "reference_count": 20,
+      "references_sample": [
+        "Source Code/SOURCE_CODE_PACKAGE_MANIFEST.json",
+        "data_process/test450/annotation.py",
+        "data_process/test450/parent.py",
+        "data_process/test450/test300.py",
+        "data_process/test450/test378.py",
+        "dataset-report.md",
+        "docs/reproducibility/d1500_test450_implementation_report.md",
+        "docs/reproducibility/d1500_test450_initial_audit.md",
+        "docs/reproducibility/d1500_test450_runbook.md",
+        "research_outputs\\d1500_test300_ai_v1\\DATASET_FREEZE_REPORT.md"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p0_20261103_01",
+      "path": "research_outputs/p0_20261103_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 69190918,
+      "size_mb": 65.986,
+      "file_count": 4523,
+      "reference_count": 28,
+      "references_sample": [
+        "data_process/test450/parent.py",
+        "data_process/test450/test300.py",
+        "data_process/test450/test378.py",
+        "data_process/tests/conftest.py",
+        "data_process/tests/test_d1000_agent_run.py",
+        "docs/reproducibility/d1500_test450_initial_audit.md",
+        "research_outputs\\d1000_agent_20261104_01\\new_feature_manifest.json",
+        "research_outputs\\d1000_fasttrack_20261104_01\\feature_validation.json",
+        "research_outputs\\d1000_fasttrack_20261104_01\\new_feature_manifest.json",
+        "research_outputs\\d1000_fasttrack_20261104_01\\unified_feature_manifest.json"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p0_t1",
+      "path": "research_outputs/p0_t1",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 79220,
+      "size_mb": 0.076,
+      "file_count": 180,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p0_20261103_01\\p0_engineering_report.md",
+        "scripts/finalize_p0_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t10",
+      "path": "research_outputs/p0_t10",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 15543851,
+      "size_mb": 14.824,
+      "file_count": 6377,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t11",
+      "path": "research_outputs/p0_t11",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1753595,
+      "size_mb": 1.672,
+      "file_count": 92,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t12",
+      "path": "research_outputs/p0_t12",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 7358342,
+      "size_mb": 7.017,
+      "file_count": 2125,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t13",
+      "path": "research_outputs/p0_t13",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 15420,
+      "size_mb": 0.015,
+      "file_count": 4,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t14",
+      "path": "research_outputs/p0_t14",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 15908291,
+      "size_mb": 15.171,
+      "file_count": 6410,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t15",
+      "path": "research_outputs/p0_t15",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 67994,
+      "size_mb": 0.065,
+      "file_count": 145,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t16",
+      "path": "research_outputs/p0_t16",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 30368615,
+      "size_mb": 28.962,
+      "file_count": 7536,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p0_20261103_01\\p0_engineering_report.md",
+        "scripts/finalize_p0_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t2",
+      "path": "research_outputs/p0_t2",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 4163248,
+      "size_mb": 3.97,
+      "file_count": 3353,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t3",
+      "path": "research_outputs/p0_t3",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1055548,
+      "size_mb": 1.007,
+      "file_count": 1008,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t4",
+      "path": "research_outputs/p0_t4",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 940569,
+      "size_mb": 0.897,
+      "file_count": 10,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t5",
+      "path": "research_outputs/p0_t5",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 5472842,
+      "size_mb": 5.219,
+      "file_count": 4135,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t6",
+      "path": "research_outputs/p0_t6",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 5593632,
+      "size_mb": 5.335,
+      "file_count": 2072,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t7",
+      "path": "research_outputs/p0_t7",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 7949852,
+      "size_mb": 7.582,
+      "file_count": 2106,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p0_t9",
+      "path": "research_outputs/p0_t9",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 3453784,
+      "size_mb": 3.294,
+      "file_count": 2724,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p14_p15_20261103_01",
+      "path": "research_outputs/p14_p15_20261103_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 2566734,
+      "size_mb": 2.448,
+      "file_count": 187,
+      "reference_count": 18,
+      "references_sample": [
+        "data_process/tests/conftest.py",
+        "research_outputs\\p14_p15_20261103_01\\campaign_relationships.json",
+        "research_outputs\\p14_p15_20261103_01\\pilot30_accepted_annotation_manifest.json",
+        "research_outputs\\p14_p15_20261103_01\\storage_bindings.json",
+        "research_outputs\\p14_p15_20261103_01\\visual_review_queue.json",
+        "research_outputs\\p14_p15_20261103_02\\pilot30_acceptance_report.md",
+        "research_outputs\\p14_p15_20261103_02\\pilot30_accepted_annotation_manifest.json",
+        "research_outputs\\p14_p15_20261103_02\\pilot30_freeze_manifest.json",
+        "research_outputs\\p14_p15_20261103_02\\provenance_alignment.json",
+        "scripts/p16_recovery.py"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p14_p15_20261103_02",
+      "path": "research_outputs/p14_p15_20261103_02",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 3429173,
+      "size_mb": 3.27,
+      "file_count": 215,
+      "reference_count": 19,
+      "references_sample": [
+        "data_process/tests/conftest.py",
+        "research_outputs\\p14_p15_20261103_02\\campaign_relationships.json",
+        "research_outputs\\p14_p15_20261103_02\\pilot30_acceptance_report.md",
+        "research_outputs\\p14_p15_20261103_02\\pilot30_accepted_annotation_manifest.json",
+        "research_outputs\\p14_p15_20261103_02\\pilot30_freeze_manifest.json",
+        "research_outputs\\p14_p15_20261103_02\\provenance_alignment.json",
+        "research_outputs\\p14_p15_20261103_02\\storage_bindings.json",
+        "research_outputs\\p16_p2_20261103_01\\audit_before_change.json",
+        "research_outputs\\p16_p2_20261103_01\\pilot30_campaign_resolution.json",
+        "research_outputs\\p16_p2_20261103_01\\pilot30_recovery_metrics.json"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p14_p15_final_freeze_tests",
+      "path": "research_outputs/p14_p15_final_freeze_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 4121,
+      "size_mb": 0.004,
+      "file_count": 13,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p14_p15_recovery_tmp",
+      "path": "research_outputs/p14_p15_recovery_tmp",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 4121,
+      "size_mb": 0.004,
+      "file_count": 13,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p14_p15_20261103_02\\pilot30_acceptance_report.md",
+        "scripts/pilot30_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p14_p15_test_tmp",
+      "path": "research_outputs/p14_p15_test_tmp",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 30738357,
+      "size_mb": 29.314,
+      "file_count": 7864,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p14_p15_20261103_02\\pilot30_acceptance_report.md",
+        "scripts/pilot30_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_cached_tests",
+      "path": "research_outputs/p16_cached_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1740284,
+      "size_mb": 1.66,
+      "file_count": 68,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_final_gate_tests",
+      "path": "research_outputs/p16_final_gate_tests",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 372902,
+      "size_mb": 0.356,
+      "file_count": 346,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p16_p2_20261103_01\\p2_execution_manifest.json",
+        "research_outputs\\p16_p2_20261103_01\\test_summary.json"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_gate_tests",
+      "path": "research_outputs/p16_gate_tests",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 243456,
+      "size_mb": 0.232,
+      "file_count": 338,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p16_p2_20261103_01\\p2_execution_manifest.json",
+        "research_outputs\\p16_p2_20261103_01\\test_summary.json"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_p2_20261103_01",
+      "path": "research_outputs/p16_p2_20261103_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 5461875,
+      "size_mb": 5.209,
+      "file_count": 278,
+      "reference_count": 13,
+      "references_sample": [
+        "data_process/lumae_scale/p21_write_guard.py",
+        "research_outputs\\p16_p2_20261103_01\\d1000_acquisition_inventory.json",
+        "research_outputs\\p16_p2_20261103_01\\engineering_gate.json",
+        "research_outputs\\p16_p2_20261103_01\\p2_config.json",
+        "research_outputs\\p16_p2_20261103_01\\p2_execution_manifest.json",
+        "research_outputs\\p16_p2_20261103_01\\pilot30_recovery_freeze_manifest.json",
+        "scripts/p16_recovery.py",
+        "scripts/p21_delivery.py",
+        "scripts/p21_fresh_wave.py",
+        "scripts/p21_process.py"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p16_p2_test_tmp_final",
+      "path": "research_outputs/p16_p2_test_tmp_final",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 30770011,
+      "size_mb": 29.345,
+      "file_count": 7931,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_p2_tests",
+      "path": "research_outputs/p16_p2_tests",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 29001788,
+      "size_mb": 27.658,
+      "file_count": 7807,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_retention_tests",
+      "path": "research_outputs/p16_retention_tests",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 7302,
+      "size_mb": 0.007,
+      "file_count": 30,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p16_p2_20261103_01\\p2_execution_manifest.json",
+        "research_outputs\\p16_p2_20261103_01\\test_summary.json"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p16_retention_tests_fixed",
+      "path": "research_outputs/p16_retention_tests_fixed",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 27393,
+      "size_mb": 0.026,
+      "file_count": 56,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p16_p2_20261103_01\\p2_execution_manifest.json",
+        "research_outputs\\p16_p2_20261103_01\\test_summary.json"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_20261103_01",
+      "path": "research_outputs/p1_20261103_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 17822307,
+      "size_mb": 16.997,
+      "file_count": 208,
+      "reference_count": 24,
+      "references_sample": [
+        "data_process/lumae_scale/README_P1.md",
+        "data_process/tests/conftest.py",
+        "research_outputs\\p14_p15_20261103_01\\p1_protected_snapshot.json",
+        "research_outputs\\p16_p2_20261103_01\\audit_before_change.json",
+        "research_outputs\\p16_p2_20261103_01\\p2_config.json",
+        "research_outputs\\p1_20261103_01\\crawler_readiness.json",
+        "research_outputs\\p1_20261103_01\\operational_gate.json",
+        "research_outputs\\p1_20261103_01\\operational_validation.json",
+        "research_outputs\\p1_20261103_01\\p1_engineering_report.md",
+        "research_outputs\\p1_20261103_01\\pilot_config.json"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p1_export_tests_01",
+      "path": "research_outputs/p1_export_tests_01",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 238797,
+      "size_mb": 0.228,
+      "file_count": 316,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p1_20261103_01\\p1_engineering_report.md",
+        "scripts/finalize_p1_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_final_tests_01",
+      "path": "research_outputs/p1_final_tests_01",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 8665444,
+      "size_mb": 8.264,
+      "file_count": 2460,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p1_20261103_01\\p1_engineering_report.md",
+        "scripts/finalize_p1_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_full_tests_01",
+      "path": "research_outputs/p1_full_tests_01",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 1723640,
+      "size_mb": 1.644,
+      "file_count": 234,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_full_tests_02",
+      "path": "research_outputs/p1_full_tests_02",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 30714358,
+      "size_mb": 29.291,
+      "file_count": 7813,
+      "reference_count": 2,
+      "references_sample": [
+        "research_outputs\\p1_20261103_01\\p1_engineering_report.md",
+        "scripts/finalize_p1_report.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_tests_01",
+      "path": "research_outputs/p1_tests_01",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 7572774,
+      "size_mb": 7.222,
+      "file_count": 2391,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_tests_01.xml",
+      "path": "research_outputs/p1_tests_01.xml",
+      "kind": "file",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 3602,
+      "size_mb": 0.003,
+      "file_count": 1,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_tests_02",
+      "path": "research_outputs/p1_tests_02",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 343638,
+      "size_mb": 0.328,
+      "file_count": 275,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_tests_02.xml",
+      "path": "research_outputs/p1_tests_02.xml",
+      "kind": "file",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 2871,
+      "size_mb": 0.003,
+      "file_count": 1,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_tests_03",
+      "path": "research_outputs/p1_tests_03",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 14313,
+      "size_mb": 0.014,
+      "file_count": 19,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p1_tests_04",
+      "path": "research_outputs/p1_tests_04",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 343680,
+      "size_mb": 0.328,
+      "file_count": 275,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_20261103_01",
+      "path": "research_outputs/p21_20261103_01",
+      "kind": "dir",
+      "classification": "PROTECTED",
+      "size_bytes": 3769213,
+      "size_mb": 3.595,
+      "file_count": 109,
+      "reference_count": 12,
+      "references_sample": [
+        "research_outputs\\d1000_autofix_20261104_01\\auto_annotation_smoke_results.json",
+        "research_outputs\\d1000_fasttrack_20261104_01\\checkpoint_manifest.json",
+        "research_outputs\\d1500_split_freeze_20261110_01\\split_integrity_report.json",
+        "research_outputs\\p21_20261103_01\\manifests\\p21_execution_manifest.json",
+        "scripts/d1000_agent_run.py",
+        "scripts/d1000_fasttrack.py",
+        "scripts/p21_audit.py",
+        "scripts/p21_delivery.py",
+        "scripts/p21_dev_review_notes.py",
+        "scripts/p21_reserved_notes.py"
+      ],
+      "verification_required": "None (immutable protected asset)"
+    },
+    {
+      "name": "p21_full_corrected_tmp",
+      "path": "research_outputs/p21_full_corrected_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 30770553,
+      "size_mb": 29.345,
+      "file_count": 7933,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_full_tests_tmp",
+      "path": "research_outputs/p21_full_tests_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 30394219,
+      "size_mb": 28.986,
+      "file_count": 7887,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_prewave_tmp",
+      "path": "research_outputs/p21_prewave_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 368367,
+      "size_mb": 0.351,
+      "file_count": 327,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_reconcile_final_tmp",
+      "path": "research_outputs/p21_reconcile_final_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 2067,
+      "size_mb": 0.002,
+      "file_count": 13,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_reconcile_fixed_tmp",
+      "path": "research_outputs/p21_reconcile_fixed_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 0,
+      "size_mb": 0.0,
+      "file_count": 0,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_reconcile_test_tmp",
+      "path": "research_outputs/p21_reconcile_test_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 0,
+      "size_mb": 0.0,
+      "file_count": 0,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_source_inventory_tmp",
+      "path": "research_outputs/p21_source_inventory_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 14,
+      "size_mb": 0.0,
+      "file_count": 2,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_test_process_tmp",
+      "path": "research_outputs/p21_test_process_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 0,
+      "size_mb": 0.0,
+      "file_count": 0,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p21_unit_tmp",
+      "path": "research_outputs/p21_unit_tmp",
+      "kind": "dir",
+      "classification": "CLEANUP CANDIDATE",
+      "size_bytes": 464,
+      "size_mb": 0.0,
+      "file_count": 2,
+      "reference_count": 0,
+      "references_sample": [],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    },
+    {
+      "name": "p2_capacity_tests",
+      "path": "research_outputs/p2_capacity_tests",
+      "kind": "dir",
+      "classification": "LIKELY EPHEMERAL",
+      "size_bytes": 266059,
+      "size_mb": 0.254,
+      "file_count": 372,
+      "reference_count": 3,
+      "references_sample": [
+        "research_outputs\\p16_p2_20261103_01\\final_validation_summary.json",
+        "research_outputs\\p16_p2_20261103_01\\p2_execution_manifest.json",
+        "scripts/p2_delivery.py"
+      ],
+      "verification_required": "Confirm zero external Colab/Drive or local operator scripts reference this directory before authorized removal."
+    }
+  ]
+}

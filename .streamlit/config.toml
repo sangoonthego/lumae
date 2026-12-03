@@ -2,6 +2,8 @@
 gatherUsageStats = false
 
 [server]
+# Local-only human annotation tool; keep CORS and XSRF enabled by default.
+address = "127.0.0.1"
 headless = true
-enableCORS = false
-enableXsrfProtection = false
+enableCORS = true
+enableXsrfProtection = true

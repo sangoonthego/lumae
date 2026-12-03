@@ -103,8 +103,17 @@ export interface AnalysisResponse {
 
 export interface LumaeApiError {
   schemaVersion: "1.0";
-  error: { code: AnalysisErrorCode; message: string; retryable: boolean };
+  error: {
+    code: AnalysisErrorCode;
+    message: string;
+    retryable: boolean;
+    detailCode?: string;
+  };
 }
+
+export const MAX_UPLOAD_BYTES = 150 * 1024 * 1024; // 150 MiB, matching backend LUMAE_MAX_UPLOAD_BYTES
+export const DEFAULT_MAX_VIDEO_DURATION_SECONDS = 150;
+export const MAX_QUERY_CHARS = 512;
 
 export const presets: QueryDefinition[] = [
   { id: "hook", intent: "hook_candidate", query: "The product is first introduced at the beginning of the video." },

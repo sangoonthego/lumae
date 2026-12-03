@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumae"
+version = "0.1.0"
+description = "LUMAE natural-language temporal grounding research pipeline and serving adapter"
+readme = "README.md"
+requires-python = ">=3.11"
+# Core package has no forced heavy runtime dependencies so lightweight CLI/validation
+# workflows do not require installing CUDA/torch or Streamlit. Install extras as needed.
+# Note: exact historical Colab CUDA/driver lock is documented as unavailable; use
+# explicit environment exports for GPU experiment runs.
+dependencies = []
+
+[project.optional-dependencies]
+serving = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "python-multipart>=0.0.9,<1",
+]
+research = [
+  "numpy",
+  "torch",
+  "opencv-python-headless",
+  "pillow",
+  "scipy",
+  "pandas",
+  "tqdm",
+]
+annotation = [
+  "streamlit",
+]
+dev = [
+  "pytest",
+  "httpx",
+  "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["data_process*", "experiments*", "backend*"]
+exclude = ["data_process.tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["data_process/tests", "backend/colab"]
+python_files = ["test_*.py"]
+norecursedirs = [
+  ".git",
+  ".next",
+  ".pytest_cache",
+  ".pytest_tmp",
+  "node_modules",
+  "research_outputs",
+  "local_data",
+  "audit_outputs",
+  "Source Code",
+]
+markers = [
+  "playwright: browser/Streamlit end-to-end UI tests (may require local port bind)",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = [
+  ".git",
+  ".next",
+  "node_modules",
+  "research_outputs",
+  "local_data",
+  "audit_outputs",
+  "Source Code",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
