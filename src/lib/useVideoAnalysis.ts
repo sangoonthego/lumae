@@ -22,7 +22,13 @@ export function useVideoAnalysis(mode: "mock" | "real", scenario: MockScenario) 
     void getModelInfo({ mode, signal: controller.signal }).then(info => {
       if (!controller.signal.aborted) { setModelInfo(info); setModelError(null); }
     }).catch(caught => {
-      if (!controller.signal.aborted) { setModelInfo(null); setModelError(caught as LumaeApiException); }
+      if (!controller.signal.aborted) {
+        const apiError = caught instanceof LumaeApiException
+          ? caught
+          : new LumaeApiException("MODEL_UNAVAILABLE", "Could not load model metadata.", true);
+        setModelInfo(null);
+        setModelError(apiError);
+      }
     });
     return () => controller.abort();
   }, [mode]);

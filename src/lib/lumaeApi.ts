@@ -4,12 +4,31 @@ import type {
   ModelStage, QueryDefinition, QueryIntent, QueryPrediction, TemporalInterpretation,
   TemporalWindow, VideoMetadata,
 } from "./analysisTypes";
+import { MAX_QUERY_CHARS, MAX_UPLOAD_BYTES } from "./analysisTypes";
 import { createMockAnalysisWire, mockModelInfoWire } from "./mockAnalysis";
 
+export interface LumaeApiExceptionOptions {
+  cancelled?: boolean;
+  detailCode?: string;
+  httpStatus?: number;
+}
+
 export class LumaeApiException extends Error {
-  constructor(public readonly code: AnalysisErrorCode, message: string, public readonly retryable: boolean) {
+  public readonly cancelled: boolean;
+  public readonly detailCode?: string;
+  public readonly httpStatus?: number;
+
+  constructor(
+    public readonly code: AnalysisErrorCode,
+    message: string,
+    public readonly retryable: boolean,
+    options: LumaeApiExceptionOptions = {},
+  ) {
     super(message);
     this.name = "LumaeApiException";
+    this.cancelled = Boolean(options.cancelled);
+    this.detailCode = options.detailCode;
+    this.httpStatus = options.httpStatus;
   }
 }
 
@@ -114,7 +133,16 @@ export function parseAnalysisResponse(value: unknown): AnalysisResponse {
 export function parseLumaeApiError(value: unknown): LumaeApiError {
   const wire = object(value), error = object(wire.error);
   if (!errorCodes.includes(error.code as AnalysisErrorCode) || typeof error.retryable !== "boolean") malformed();
-  return { schemaVersion: version(wire.schema_version), error: { code: error.code as AnalysisErrorCode, message: string(error.message), retryable: error.retryable as boolean } };
+  const detailCode = optionalString(error.detail_code);
+  return {
+    schemaVersion: version(wire.schema_version),
+    error: {
+      code: error.code as AnalysisErrorCode,
+      message: string(error.message),
+      retryable: error.retryable as boolean,
+      ...(detailCode ? { detailCode } : {}),
+    },
+  };
 }
 
 export interface ClientOptions { mode: "mock" | "real"; scenario?: MockScenario; signal?: AbortSignal }
@@ -123,41 +151,86 @@ export interface AnalyzeRequest extends ClientOptions {
   queries: QueryDefinition[];
   videoMetadata: Omit<VideoMetadata, "filename">;
   maxVideoDurationSeconds?: number;
+  maxUploadBytes?: number;
 }
 
-function apiBase(): string {
-  const value = process.env.NEXT_PUBLIC_LUMAE_API_BASE_URL?.trim();
-  if (!value) throw new LumaeApiException("MODEL_UNAVAILABLE", "Analysis backend is not configured. Set NEXT_PUBLIC_LUMAE_API_BASE_URL or enable Demo Data Mode.", true);
-  return value.replace(/\/$/, "");
+export function resolveApiEndpoint(v1Path: string): string {
+  const direct = process.env.NEXT_PUBLIC_LUMAE_API_BASE_URL?.trim();
+  if (direct) {
+    let parsed: URL;
+    try {
+      parsed = new URL(direct);
+    } catch {
+      throw new LumaeApiException("MODEL_UNAVAILABLE", "NEXT_PUBLIC_LUMAE_API_BASE_URL is not a valid HTTP(S) URL.", false);
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new LumaeApiException("MODEL_UNAVAILABLE", "NEXT_PUBLIC_LUMAE_API_BASE_URL must use http:// or https://.", false);
+    }
+    return `${direct.replace(/\/$/, "")}${v1Path}`;
+  }
+  const useProxy = process.env.NEXT_PUBLIC_LUMAE_USE_PROXY?.trim().toLowerCase() === "true";
+  if (useProxy) {
+    return v1Path.replace(/^\/api\/v1\//, "/api/lumae/");
+  }
+  throw new LumaeApiException(
+    "MODEL_UNAVAILABLE",
+    "Analysis backend is not configured. Set NEXT_PUBLIC_LUMAE_API_BASE_URL (or NEXT_PUBLIC_LUMAE_USE_PROXY=true) or switch to Demo Data Mode.",
+    true,
+  );
 }
 
 async function jsonResponse(response: Response): Promise<unknown> {
   try { return await response.json(); } catch { return malformed(); }
 }
 
-function unwrapError(value: unknown): void {
+function unwrapError(value: unknown, httpStatus?: number): void {
   if (value && typeof value === "object" && "error" in value) {
     const parsed = parseLumaeApiError(value);
-    throw new LumaeApiException(parsed.error.code, parsed.error.message, parsed.error.retryable);
+    throw new LumaeApiException(parsed.error.code, parsed.error.message, parsed.error.retryable, {
+      detailCode: parsed.error.detailCode,
+      httpStatus,
+    });
   }
 }
 
 async function realRequest(path: string, init: RequestInit = {}, timeoutMs = 30_000): Promise<unknown> {
-  const base = apiBase();
+  const url = resolveApiEndpoint(path);
   const controller = new AbortController();
-  if (init.signal?.aborted) controller.abort();
-  const cancel = () => controller.abort();
-  init.signal?.addEventListener("abort", cancel, { once: true });
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timedOut = false;
+  let userCancelled = Boolean(init.signal?.aborted);
+  if (userCancelled) {
+    throw new LumaeApiException("UNKNOWN_ERROR", "Analysis request was cancelled.", true, { cancelled: true });
+  }
+  const onUserAbort = () => {
+    userCancelled = true;
+    controller.abort();
+  };
+  init.signal?.addEventListener("abort", onUserAbort, { once: true });
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, timeoutMs);
+
   let response: Response;
-  try { response = await fetch(`${base}${path}`, { ...init, signal: controller.signal }); }
-  catch {
-    throw new LumaeApiException(controller.signal.aborted ? "ANALYSIS_TIMEOUT" : "MODEL_UNAVAILABLE",
-      controller.signal.aborted ? "Analysis timed out or was cancelled." : "Analysis backend is offline. The runtime may have expired.", true);
-  } finally { clearTimeout(timer); init.signal?.removeEventListener("abort", cancel); }
+  try {
+    response = await fetch(url, { ...init, signal: controller.signal });
+  } catch {
+    if (userCancelled && !timedOut) {
+      throw new LumaeApiException("UNKNOWN_ERROR", "Analysis request was cancelled.", true, { cancelled: true });
+    }
+    if (timedOut) {
+      throw new LumaeApiException("ANALYSIS_TIMEOUT", "Analysis timed out before the backend responded.", true);
+    }
+    throw new LumaeApiException("MODEL_UNAVAILABLE", "Analysis backend is offline. Check that the runtime is running.", true);
+  } finally {
+    clearTimeout(timer);
+    init.signal?.removeEventListener("abort", onUserAbort);
+  }
   const value = await jsonResponse(response);
-  unwrapError(value);
-  if (!response.ok) throw new LumaeApiException("UNKNOWN_ERROR", `API request failed (${response.status}).`, response.status >= 500);
+  unwrapError(value, response.status);
+  if (!response.ok) {
+    throw new LumaeApiException("UNKNOWN_ERROR", `API request failed (${response.status}).`, response.status >= 500, { httpStatus: response.status });
+  }
   return value;
 }
 
@@ -166,17 +239,63 @@ function analysisTimeoutMs(): number {
   return Number.isFinite(configured) && configured > 0 ? configured : 180_000;
 }
 
+function waitAbortable(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise<void>((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new LumaeApiException("UNKNOWN_ERROR", "Analysis request was cancelled.", true, { cancelled: true }));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new LumaeApiException("UNKNOWN_ERROR", "Analysis request was cancelled.", true, { cancelled: true }));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+export function defaultAppMode(): "mock" | "real" {
+  return process.env.NEXT_PUBLIC_LUMAE_USE_MOCK?.trim().toLowerCase() === "true" ? "mock" : "real";
+}
+
 export async function getModelInfo({ mode, signal }: ClientOptions): Promise<ModelInfoResponse> {
   const raw = mode === "mock" ? mockModelInfoWire : await realRequest("/api/v1/model", { signal });
   return parseModelInfoResponse(raw);
 }
 
-export async function analyzeVideo({ video, queries, videoMetadata, maxVideoDurationSeconds = 150, mode, scenario = "standard", signal }: AnalyzeRequest): Promise<AnalysisResponse> {
-  if (!queries.length || queries.some((query) => !query.query.trim())) throw new LumaeApiException("INVALID_QUERY", "Enter at least one non-empty query.", false);
-  if (videoMetadata.durationSeconds > maxVideoDurationSeconds && scenario !== "video_too_long") throw new LumaeApiException("VIDEO_TOO_LONG", `Video duration exceeds the ${maxVideoDurationSeconds} second model limit.`, false);
+export async function analyzeVideo({
+  video,
+  queries,
+  videoMetadata,
+  maxVideoDurationSeconds = 150,
+  maxUploadBytes = MAX_UPLOAD_BYTES,
+  mode,
+  scenario = "standard",
+  signal,
+}: AnalyzeRequest): Promise<AnalysisResponse> {
+  if (!queries.length || queries.some((query) => !query.query.trim())) {
+    throw new LumaeApiException("INVALID_QUERY", "Enter at least one non-empty query.", false);
+  }
+  if (queries.some((query) => query.query.trim().length > MAX_QUERY_CHARS)) {
+    throw new LumaeApiException("INVALID_QUERY", `Each query must be at most ${MAX_QUERY_CHARS} characters.`, false);
+  }
+  if (video.size > maxUploadBytes) {
+    throw new LumaeApiException(
+      "UNSUPPORTED_VIDEO",
+      `Video exceeds the ${Math.round(maxUploadBytes / (1024 * 1024))} MiB size limit.`,
+      false,
+      { detailCode: "VIDEO_TOO_LARGE", httpStatus: 413 },
+    );
+  }
+  if (videoMetadata.durationSeconds > maxVideoDurationSeconds && scenario !== "video_too_long") {
+    throw new LumaeApiException("VIDEO_TOO_LONG", `Video duration exceeds the ${maxVideoDurationSeconds} second model limit.`, false);
+  }
   let raw: unknown;
   if (mode === "mock") {
-    await new Promise<void>((resolve) => setTimeout(resolve, 900));
+    await waitAbortable(600, signal);
     raw = createMockAnalysisWire({ video: { filename: video.name, ...videoMetadata }, queries, scenario });
     unwrapError(raw);
   } else {
@@ -188,9 +307,9 @@ export async function analyzeVideo({ video, queries, videoMetadata, maxVideoDura
   return parseAnalysisResponse(raw);
 }
 
-/** Local sample only; no model request or external upload occurs here. */
-export async function loadBundledSampleVideo(): Promise<File> {
-  const response = await fetch("/lumae-demo.mp4");
+/** Local bundled sample only; no model request or external upload occurs here. */
+export async function loadBundledSampleVideo(sampleUrl = "/mock/perfume_ad.mp4", filename = "perfume_ad.mp4"): Promise<File> {
+  const response = await fetch(sampleUrl);
   if (!response.ok) throw new LumaeApiException("UNKNOWN_ERROR", "Bundled sample video is unavailable.", false);
-  return new File([await response.blob()], "lumae-demo.mp4", { type: "video/mp4" });
+  return new File([await response.blob()], filename, { type: "video/mp4" });
 }
