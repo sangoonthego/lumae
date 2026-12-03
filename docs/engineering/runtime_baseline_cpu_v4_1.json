@@ -1,0 +1,891 @@
+{
+  "schema_version": "1.0",
+  "environment": {
+    "python": "3.13.2",
+    "os": "Windows-11-10.0.26300-SP0",
+    "torch": "2.8.0+cpu",
+    "cuda_available": false,
+    "device_used": "cpu",
+    "gpu_name": null,
+    "cuda_version": null,
+    "cpu_count": 8,
+    "mode": "pinned"
+  },
+  "checkpoint": {
+    "path": "research_outputs\\p0_20261103_01\\assets\\M0_pretrained.ckpt",
+    "sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+    "clip_weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "model_id": "moment-detr-clip-baseline"
+  },
+  "startup_timings_ms": {
+    "checkpoint_verify_ms": 27.81,
+    "model_load_ms": 206.82,
+    "clip_init_ms": 4464.2,
+    "warmup_ms": 87.31
+  },
+  "startup_memory": {
+    "peak_allocated_mb": null,
+    "peak_reserved_mb": null
+  },
+  "cold_first_request_ms": {
+    "probe_ms": 176.16,
+    "video_decode_ms": 2080.64,
+    "frame_preprocess_ms": 30.3,
+    "clip_visual_encode_ms": 1082.55,
+    "clip_text_encode_ms": 137.91,
+    "tef_and_forward_ms": 12.67,
+    "postprocess_ms": 4.44,
+    "api_adapt_and_interp_ms": 0.12,
+    "response_serialize_ms": 0.14,
+    "end_to_end_ms": 3525.08
+  },
+  "unrelated_query_check": {
+    "query": "A yellow submarine dives beneath Arctic ice sheets.",
+    "top1": [
+      {
+        "start": 13.186615943908691,
+        "end": 25.419275283813477,
+        "confidence": 0.9408015608787537
+      }
+    ],
+    "raw_saliency_min": -0.7827,
+    "raw_saliency_max": 0.0587
+  },
+  "scenarios": {
+    "S1": {
+      "description": "New video, 1 query",
+      "video": {
+        "filename": "perfume_ad.mp4",
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_file_bytes": 4654843,
+      "query_count": 1,
+      "sampled_frames": 13,
+      "warmup_runs": 1,
+      "measured_runs": 3,
+      "deterministic_top1": true,
+      "stages": {
+        "probe_ms": {
+          "n": 3,
+          "median_ms": 65.37,
+          "min_ms": 64.55,
+          "max_ms": 78.62,
+          "mean_ms": 69.51,
+          "stdev_ms": 7.9
+        },
+        "video_decode_ms": {
+          "n": 3,
+          "median_ms": 486.48,
+          "min_ms": 443.45,
+          "max_ms": 562.97,
+          "mean_ms": 497.63,
+          "stdev_ms": 60.54
+        },
+        "frame_preprocess_ms": {
+          "n": 3,
+          "median_ms": 25.84,
+          "min_ms": 19.3,
+          "max_ms": 26.05,
+          "mean_ms": 23.73,
+          "stdev_ms": 3.84
+        },
+        "clip_visual_encode_ms": {
+          "n": 3,
+          "median_ms": 1534.89,
+          "min_ms": 1306.89,
+          "max_ms": 1894.12,
+          "mean_ms": 1578.63,
+          "stdev_ms": 296.05
+        },
+        "clip_text_encode_ms": {
+          "n": 3,
+          "median_ms": 145.44,
+          "min_ms": 85.06,
+          "max_ms": 239.15,
+          "mean_ms": 156.55,
+          "stdev_ms": 77.64
+        },
+        "tef_and_forward_ms": {
+          "n": 3,
+          "median_ms": 19.21,
+          "min_ms": 16.04,
+          "max_ms": 26.4,
+          "mean_ms": 20.55,
+          "stdev_ms": 5.31
+        },
+        "postprocess_ms": {
+          "n": 3,
+          "median_ms": 0.36,
+          "min_ms": 0.36,
+          "max_ms": 0.79,
+          "mean_ms": 0.5,
+          "stdev_ms": 0.25
+        },
+        "api_adapt_and_interp_ms": {
+          "n": 3,
+          "median_ms": 0.07,
+          "min_ms": 0.07,
+          "max_ms": 0.19,
+          "mean_ms": 0.11,
+          "stdev_ms": 0.07
+        },
+        "response_serialize_ms": {
+          "n": 3,
+          "median_ms": 0.11,
+          "min_ms": 0.11,
+          "max_ms": 0.35,
+          "mean_ms": 0.19,
+          "stdev_ms": 0.14
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "median_ms": 2461.34,
+          "min_ms": 1947.12,
+          "max_ms": 2634.2,
+          "mean_ms": 2347.55,
+          "stdev_ms": 357.39
+        }
+      },
+      "memory": {
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "sample_predictions": [
+        {
+          "query_id": "demo",
+          "intent": "demo_moment",
+          "query": "The creator demonstrates how the product works.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 16.327417373657227,
+              "end": 26.0,
+              "confidence": 0.9913650751113892
+            },
+            {
+              "start": 0.0,
+              "end": 9.738741874694824,
+              "confidence": 0.9792934656143188
+            },
+            {
+              "start": 0.0,
+              "end": 7.315939426422119,
+              "confidence": 0.005422641988843679
+            }
+          ],
+          "raw_saliency_len": 13,
+          "raw_saliency_min": -0.3836,
+          "raw_saliency_max": 0.5946,
+          "raw_saliency_sample": [
+            0.3785,
+            0.4752,
+            0.2867,
+            0.3318,
+            -0.0318
+          ]
+        }
+      ],
+      "interpretation": {
+        "hook": {
+          "provenance": "HEURISTIC",
+          "status": "not_confidently_detected",
+          "candidate": null
+        },
+        "demo_moment": {
+          "provenance": "MODEL_OUTPUT",
+          "start": 16.327417373657227,
+          "end": 26.0,
+          "confidence": 0.9913650751113892
+        },
+        "result_moment": null,
+        "core_action_region": null
+      }
+    },
+    "S2": {
+      "description": "Same video, different query",
+      "video": {
+        "filename": "perfume_ad.mp4",
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_file_bytes": 4654843,
+      "query_count": 1,
+      "sampled_frames": 13,
+      "warmup_runs": 1,
+      "measured_runs": 3,
+      "deterministic_top1": true,
+      "stages": {
+        "probe_ms": {
+          "n": 3,
+          "median_ms": 59.79,
+          "min_ms": 48.16,
+          "max_ms": 70.41,
+          "mean_ms": 59.45,
+          "stdev_ms": 11.13
+        },
+        "video_decode_ms": {
+          "n": 3,
+          "median_ms": 358.16,
+          "min_ms": 348.0,
+          "max_ms": 379.6,
+          "mean_ms": 361.92,
+          "stdev_ms": 16.13
+        },
+        "frame_preprocess_ms": {
+          "n": 3,
+          "median_ms": 33.44,
+          "min_ms": 32.84,
+          "max_ms": 35.34,
+          "mean_ms": 33.87,
+          "stdev_ms": 1.31
+        },
+        "clip_visual_encode_ms": {
+          "n": 3,
+          "median_ms": 1674.56,
+          "min_ms": 1628.89,
+          "max_ms": 1810.77,
+          "mean_ms": 1704.74,
+          "stdev_ms": 94.62
+        },
+        "clip_text_encode_ms": {
+          "n": 3,
+          "median_ms": 175.68,
+          "min_ms": 119.21,
+          "max_ms": 213.06,
+          "mean_ms": 169.32,
+          "stdev_ms": 47.25
+        },
+        "tef_and_forward_ms": {
+          "n": 3,
+          "median_ms": 15.1,
+          "min_ms": 12.97,
+          "max_ms": 18.08,
+          "mean_ms": 15.38,
+          "stdev_ms": 2.57
+        },
+        "postprocess_ms": {
+          "n": 3,
+          "median_ms": 0.44,
+          "min_ms": 0.31,
+          "max_ms": 0.46,
+          "mean_ms": 0.4,
+          "stdev_ms": 0.08
+        },
+        "api_adapt_and_interp_ms": {
+          "n": 3,
+          "median_ms": 0.08,
+          "min_ms": 0.06,
+          "max_ms": 0.11,
+          "mean_ms": 0.08,
+          "stdev_ms": 0.03
+        },
+        "response_serialize_ms": {
+          "n": 3,
+          "median_ms": 0.15,
+          "min_ms": 0.11,
+          "max_ms": 0.2,
+          "mean_ms": 0.15,
+          "stdev_ms": 0.05
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "median_ms": 2341.74,
+          "min_ms": 2284.69,
+          "max_ms": 2409.88,
+          "mean_ms": 2345.44,
+          "stdev_ms": 62.68
+        }
+      },
+      "memory": {
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "sample_predictions": [
+        {
+          "query_id": "result",
+          "intent": "benefit_moment",
+          "query": "The person shows the final fragrance bottle close up.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 0.0,
+              "end": 6.657620429992676,
+              "confidence": 0.9570749402046204
+            },
+            {
+              "start": 0.0,
+              "end": 7.056267738342285,
+              "confidence": 0.9193064570426941
+            },
+            {
+              "start": 19.309207916259766,
+              "end": 26.0,
+              "confidence": 0.04504436254501343
+            }
+          ],
+          "raw_saliency_len": 13,
+          "raw_saliency_min": -0.6611,
+          "raw_saliency_max": 0.5205,
+          "raw_saliency_sample": [
+            0.4606,
+            0.5205,
+            0.3634,
+            -0.0934,
+            -0.4508
+          ]
+        }
+      ],
+      "interpretation": {
+        "hook": {
+          "provenance": "HEURISTIC",
+          "status": "not_confidently_detected",
+          "candidate": null
+        },
+        "demo_moment": null,
+        "result_moment": {
+          "provenance": "MODEL_OUTPUT",
+          "start": 0.0,
+          "end": 6.657620429992676,
+          "confidence": 0.9570749402046204
+        },
+        "core_action_region": null
+      }
+    },
+    "S3": {
+      "description": "Same video, 3 queries",
+      "video": {
+        "filename": "perfume_ad.mp4",
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_file_bytes": 4654843,
+      "query_count": 3,
+      "sampled_frames": 13,
+      "warmup_runs": 1,
+      "measured_runs": 3,
+      "deterministic_top1": true,
+      "stages": {
+        "probe_ms": {
+          "n": 3,
+          "median_ms": 59.04,
+          "min_ms": 48.92,
+          "max_ms": 70.7,
+          "mean_ms": 59.55,
+          "stdev_ms": 10.9
+        },
+        "video_decode_ms": {
+          "n": 3,
+          "median_ms": 382.97,
+          "min_ms": 309.77,
+          "max_ms": 574.64,
+          "mean_ms": 422.46,
+          "stdev_ms": 136.78
+        },
+        "frame_preprocess_ms": {
+          "n": 3,
+          "median_ms": 25.61,
+          "min_ms": 24.27,
+          "max_ms": 98.78,
+          "mean_ms": 49.55,
+          "stdev_ms": 42.64
+        },
+        "clip_visual_encode_ms": {
+          "n": 3,
+          "median_ms": 1800.83,
+          "min_ms": 1254.94,
+          "max_ms": 2215.31,
+          "mean_ms": 1757.03,
+          "stdev_ms": 481.68
+        },
+        "clip_text_encode_ms": {
+          "n": 3,
+          "median_ms": 273.34,
+          "min_ms": 247.99,
+          "max_ms": 331.29,
+          "mean_ms": 284.21,
+          "stdev_ms": 42.7
+        },
+        "tef_and_forward_ms": {
+          "n": 3,
+          "median_ms": 24.61,
+          "min_ms": 23.25,
+          "max_ms": 29.33,
+          "mean_ms": 25.73,
+          "stdev_ms": 3.19
+        },
+        "postprocess_ms": {
+          "n": 3,
+          "median_ms": 1.31,
+          "min_ms": 0.79,
+          "max_ms": 1.54,
+          "mean_ms": 1.21,
+          "stdev_ms": 0.38
+        },
+        "api_adapt_and_interp_ms": {
+          "n": 3,
+          "median_ms": 0.19,
+          "min_ms": 0.18,
+          "max_ms": 0.3,
+          "mean_ms": 0.22,
+          "stdev_ms": 0.07
+        },
+        "response_serialize_ms": {
+          "n": 3,
+          "median_ms": 0.37,
+          "min_ms": 0.31,
+          "max_ms": 0.51,
+          "mean_ms": 0.4,
+          "stdev_ms": 0.1
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "median_ms": 2819.78,
+          "min_ms": 1935.87,
+          "max_ms": 3045.75,
+          "mean_ms": 2600.47,
+          "stdev_ms": 586.54
+        }
+      },
+      "memory": {
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "sample_predictions": [
+        {
+          "query_id": "hook",
+          "intent": "hook_candidate",
+          "query": "The product is first introduced at the beginning of the video.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 14.760504722595215,
+              "end": 25.915372848510742,
+              "confidence": 0.9859413504600525
+            },
+            {
+              "start": 0.19742783904075623,
+              "end": 11.731056213378906,
+              "confidence": 0.976925253868103
+            },
+            {
+              "start": 9.864946365356445,
+              "end": 25.448806762695312,
+              "confidence": 0.08814438432455063
+            }
+          ],
+          "raw_saliency_len": 13,
+          "raw_saliency_min": -0.1686,
+          "raw_saliency_max": 0.3528,
+          "raw_saliency_sample": [
+            -0.0214,
+            0.1524,
+            0.0913,
+            0.246,
+            0.0262
+          ]
+        },
+        {
+          "query_id": "demo",
+          "intent": "demo_moment",
+          "query": "The creator demonstrates how the product works.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 16.327417373657227,
+              "end": 26.0,
+              "confidence": 0.9913650751113892
+            },
+            {
+              "start": 0.0,
+              "end": 9.73874282836914,
+              "confidence": 0.9792935252189636
+            },
+            {
+              "start": 0.0,
+              "end": 7.3159403800964355,
+              "confidence": 0.005422629415988922
+            }
+          ],
+          "raw_saliency_len": 13,
+          "raw_saliency_min": -0.3836,
+          "raw_saliency_max": 0.5946,
+          "raw_saliency_sample": [
+            0.3785,
+            0.4752,
+            0.2867,
+            0.3318,
+            -0.0318
+          ]
+        },
+        {
+          "query_id": "result",
+          "intent": "benefit_moment",
+          "query": "The person shows the final fragrance bottle close up.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 0.0,
+              "end": 6.657622337341309,
+              "confidence": 0.9570744037628174
+            },
+            {
+              "start": 0.0,
+              "end": 7.056267738342285,
+              "confidence": 0.9193066358566284
+            },
+            {
+              "start": 19.309207916259766,
+              "end": 26.0,
+              "confidence": 0.045044247061014175
+            }
+          ],
+          "raw_saliency_len": 13,
+          "raw_saliency_min": -0.6611,
+          "raw_saliency_max": 0.5205,
+          "raw_saliency_sample": [
+            0.4606,
+            0.5205,
+            0.3634,
+            -0.0934,
+            -0.4508
+          ]
+        }
+      ],
+      "interpretation": {
+        "hook": {
+          "provenance": "HEURISTIC",
+          "status": "detected",
+          "candidate": {
+            "start": 0.19742783904075623,
+            "end": 11.731056213378906,
+            "confidence": 0.976925253868103
+          }
+        },
+        "demo_moment": {
+          "provenance": "MODEL_OUTPUT",
+          "start": 16.327417373657227,
+          "end": 26.0,
+          "confidence": 0.9913650751113892
+        },
+        "result_moment": {
+          "provenance": "MODEL_OUTPUT",
+          "start": 0.0,
+          "end": 6.657622337341309,
+          "confidence": 0.9570744037628174
+        },
+        "core_action_region": null
+      }
+    },
+    "S4": {
+      "description": "Second distinct video (longer), 1 query",
+      "video": {
+        "filename": "lumae-demo.mp4",
+        "duration_seconds": 30.0,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      },
+      "video_file_bytes": 87715,
+      "query_count": 1,
+      "sampled_frames": 15,
+      "warmup_runs": 1,
+      "measured_runs": 3,
+      "deterministic_top1": true,
+      "stages": {
+        "probe_ms": {
+          "n": 3,
+          "median_ms": 57.48,
+          "min_ms": 40.35,
+          "max_ms": 57.61,
+          "mean_ms": 51.81,
+          "stdev_ms": 9.93
+        },
+        "video_decode_ms": {
+          "n": 3,
+          "median_ms": 254.09,
+          "min_ms": 246.56,
+          "max_ms": 307.75,
+          "mean_ms": 269.47,
+          "stdev_ms": 33.37
+        },
+        "frame_preprocess_ms": {
+          "n": 3,
+          "median_ms": 36.86,
+          "min_ms": 35.81,
+          "max_ms": 39.35,
+          "mean_ms": 37.34,
+          "stdev_ms": 1.82
+        },
+        "clip_visual_encode_ms": {
+          "n": 3,
+          "median_ms": 1834.54,
+          "min_ms": 1445.17,
+          "max_ms": 1956.41,
+          "mean_ms": 1745.37,
+          "stdev_ms": 267.03
+        },
+        "clip_text_encode_ms": {
+          "n": 3,
+          "median_ms": 104.6,
+          "min_ms": 81.44,
+          "max_ms": 125.16,
+          "mean_ms": 103.73,
+          "stdev_ms": 21.87
+        },
+        "tef_and_forward_ms": {
+          "n": 3,
+          "median_ms": 8.41,
+          "min_ms": 7.95,
+          "max_ms": 17.11,
+          "mean_ms": 11.16,
+          "stdev_ms": 5.16
+        },
+        "postprocess_ms": {
+          "n": 3,
+          "median_ms": 0.72,
+          "min_ms": 0.25,
+          "max_ms": 0.87,
+          "mean_ms": 0.61,
+          "stdev_ms": 0.32
+        },
+        "api_adapt_and_interp_ms": {
+          "n": 3,
+          "median_ms": 0.17,
+          "min_ms": 0.05,
+          "max_ms": 0.2,
+          "mean_ms": 0.14,
+          "stdev_ms": 0.08
+        },
+        "response_serialize_ms": {
+          "n": 3,
+          "median_ms": 0.32,
+          "min_ms": 0.09,
+          "max_ms": 0.34,
+          "mean_ms": 0.25,
+          "stdev_ms": 0.14
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "median_ms": 2301.06,
+          "min_ms": 1886.1,
+          "max_ms": 2472.86,
+          "mean_ms": 2220.01,
+          "stdev_ms": 301.66
+        }
+      },
+      "memory": {
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "sample_predictions": [
+        {
+          "query_id": "demo",
+          "intent": "demo_moment",
+          "query": "The creator demonstrates how the product works.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 16.63884925842285,
+              "end": 23.633127212524414,
+              "confidence": 0.9943071007728577
+            },
+            {
+              "start": 23.51249885559082,
+              "end": 29.97078514099121,
+              "confidence": 0.9709747433662415
+            },
+            {
+              "start": 2.002506732940674,
+              "end": 15.479507446289062,
+              "confidence": 0.967613935470581
+            }
+          ],
+          "raw_saliency_len": 15,
+          "raw_saliency_min": -0.1645,
+          "raw_saliency_max": 0.3041,
+          "raw_saliency_sample": [
+            -0.1645,
+            0.0347,
+            0.1325,
+            0.1618,
+            0.1701
+          ]
+        }
+      ],
+      "interpretation": {
+        "hook": {
+          "provenance": "HEURISTIC",
+          "status": "not_confidently_detected",
+          "candidate": null
+        },
+        "demo_moment": {
+          "provenance": "MODEL_OUTPUT",
+          "start": 16.63884925842285,
+          "end": 23.633127212524414,
+          "confidence": 0.9943071007728577
+        },
+        "result_moment": null,
+        "core_action_region": null
+      }
+    },
+    "S5": {
+      "description": "Repeated identical S1 request",
+      "video": {
+        "filename": "perfume_ad.mp4",
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_file_bytes": 4654843,
+      "query_count": 1,
+      "sampled_frames": 13,
+      "warmup_runs": 1,
+      "measured_runs": 3,
+      "deterministic_top1": true,
+      "stages": {
+        "probe_ms": {
+          "n": 3,
+          "median_ms": 60.66,
+          "min_ms": 59.1,
+          "max_ms": 68.43,
+          "mean_ms": 62.73,
+          "stdev_ms": 5.0
+        },
+        "video_decode_ms": {
+          "n": 3,
+          "median_ms": 422.98,
+          "min_ms": 395.43,
+          "max_ms": 507.63,
+          "mean_ms": 442.01,
+          "stdev_ms": 58.47
+        },
+        "frame_preprocess_ms": {
+          "n": 3,
+          "median_ms": 42.7,
+          "min_ms": 29.77,
+          "max_ms": 43.3,
+          "mean_ms": 38.59,
+          "stdev_ms": 7.64
+        },
+        "clip_visual_encode_ms": {
+          "n": 3,
+          "median_ms": 1622.65,
+          "min_ms": 1552.25,
+          "max_ms": 1682.49,
+          "mean_ms": 1619.13,
+          "stdev_ms": 65.19
+        },
+        "clip_text_encode_ms": {
+          "n": 3,
+          "median_ms": 112.42,
+          "min_ms": 103.03,
+          "max_ms": 143.1,
+          "mean_ms": 119.52,
+          "stdev_ms": 20.96
+        },
+        "tef_and_forward_ms": {
+          "n": 3,
+          "median_ms": 11.56,
+          "min_ms": 10.21,
+          "max_ms": 14.1,
+          "mean_ms": 11.96,
+          "stdev_ms": 1.98
+        },
+        "postprocess_ms": {
+          "n": 3,
+          "median_ms": 0.36,
+          "min_ms": 0.2,
+          "max_ms": 0.36,
+          "mean_ms": 0.31,
+          "stdev_ms": 0.09
+        },
+        "api_adapt_and_interp_ms": {
+          "n": 3,
+          "median_ms": 0.07,
+          "min_ms": 0.04,
+          "max_ms": 0.13,
+          "mean_ms": 0.08,
+          "stdev_ms": 0.05
+        },
+        "response_serialize_ms": {
+          "n": 3,
+          "median_ms": 0.12,
+          "min_ms": 0.07,
+          "max_ms": 0.22,
+          "mean_ms": 0.14,
+          "stdev_ms": 0.08
+        },
+        "end_to_end_ms": {
+          "n": 3,
+          "median_ms": 2302.73,
+          "min_ms": 2246.47,
+          "max_ms": 2334.56,
+          "mean_ms": 2294.59,
+          "stdev_ms": 44.61
+        }
+      },
+      "memory": {
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "sample_predictions": [
+        {
+          "query_id": "demo",
+          "intent": "demo_moment",
+          "query": "The creator demonstrates how the product works.",
+          "window_count": 10,
+          "top3_windows": [
+            {
+              "start": 16.327417373657227,
+              "end": 26.0,
+              "confidence": 0.9913650751113892
+            },
+            {
+              "start": 0.0,
+              "end": 9.738741874694824,
+              "confidence": 0.9792934656143188
+            },
+            {
+              "start": 0.0,
+              "end": 7.315939426422119,
+              "confidence": 0.005422641988843679
+            }
+          ],
+          "raw_saliency_len": 13,
+          "raw_saliency_min": -0.3836,
+          "raw_saliency_max": 0.5946,
+          "raw_saliency_sample": [
+            0.3785,
+            0.4752,
+            0.2867,
+            0.3318,
+            -0.0318
+          ]
+        }
+      ],
+      "interpretation": {
+        "hook": {
+          "provenance": "HEURISTIC",
+          "status": "not_confidently_detected",
+          "candidate": null
+        },
+        "demo_moment": {
+          "provenance": "MODEL_OUTPUT",
+          "start": 16.327417373657227,
+          "end": 26.0,
+          "confidence": 0.9913650751113892
+        },
+        "result_moment": null,
+        "core_action_region": null
+      }
+    }
+  }
+}

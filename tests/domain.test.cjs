@@ -46,7 +46,12 @@ const {
   buildSubmittedQueries,
   toErrorState,
 } = loadTypeScript('src/lib/analysisMachine.ts');
-const { upstreamApiBase, upstreamAuthHeaders } = loadTypeScript('src/lib/serverProxy.ts');
+const {
+  upstreamApiBase,
+  upstreamAuthHeaders,
+  verifyProxyClientAuth,
+  checkProxyContentLength,
+} = loadTypeScript('src/lib/serverProxy.ts');
 
 const videoMetadata = { durationSeconds: 30, width: 1280, height: 720, codec: 'h264' };
 const sampleFile = new File(['sample'], 'sample.mp4', { type: 'video/mp4' });
@@ -264,15 +269,44 @@ test('active workflow state machine starts empty, rejects stale responses, and p
   assert.equal(toErrorState(new Error('boom')).code, 'UNKNOWN_ERROR');
 });
 
-test('server proxy helper attaches server-only bearer token and rejects invalid URLs', () => {
+test('server proxy helper attaches server-only bearer token, enforces client auth and 413 upload cap, and rejects invalid URLs', () => {
   const oldBase = process.env.LUMAE_API_BASE_URL;
   const oldPub = process.env.NEXT_PUBLIC_LUMAE_API_BASE_URL;
   const oldToken = process.env.LUMAE_API_TOKEN;
+  const oldClientToken = process.env.LUMAE_PROXY_CLIENT_TOKEN;
   try {
     process.env.LUMAE_API_BASE_URL = 'http://127.0.0.1:8000/';
     process.env.LUMAE_API_TOKEN = 'server-secret';
     assert.equal(upstreamApiBase(), 'http://127.0.0.1:8000');
     assert.deepEqual(upstreamAuthHeaders(), { Authorization: 'Bearer server-secret' });
+
+    // Optional front-door client token check
+    process.env.LUMAE_PROXY_CLIENT_TOKEN = 'frontdoor-xyz';
+    const denied = verifyProxyClientAuth(new Request('http://localhost:3000/api/lumae/analyze', { method: 'POST' }));
+    assert.equal(denied.status, 401);
+    const allowed = verifyProxyClientAuth(
+      new Request('http://localhost:3000/api/lumae/analyze', {
+        method: 'POST',
+        headers: { 'X-LUMAE-Client-Token': 'frontdoor-xyz' },
+      }),
+    );
+    assert.equal(allowed, null);
+
+    // Proxy Content-Length upload limit (413)
+    const tooBig = checkProxyContentLength(
+      new Request('http://localhost:3000/api/lumae/analyze', {
+        method: 'POST',
+        headers: { 'Content-Length': String(200 * 1024 * 1024) },
+      }),
+    );
+    assert.equal(tooBig.status, 413);
+    const okSize = checkProxyContentLength(
+      new Request('http://localhost:3000/api/lumae/analyze', {
+        method: 'POST',
+        headers: { 'Content-Length': '1024' },
+      }),
+    );
+    assert.equal(okSize, null);
 
     process.env.LUMAE_API_BASE_URL = 'ftp://invalid.local';
     delete process.env.NEXT_PUBLIC_LUMAE_API_BASE_URL;
@@ -284,6 +318,8 @@ test('server proxy helper attaches server-only bearer token and rejects invalid 
     else process.env.NEXT_PUBLIC_LUMAE_API_BASE_URL = oldPub;
     if (oldToken === undefined) delete process.env.LUMAE_API_TOKEN;
     else process.env.LUMAE_API_TOKEN = oldToken;
+    if (oldClientToken === undefined) delete process.env.LUMAE_PROXY_CLIENT_TOKEN;
+    else process.env.LUMAE_PROXY_CLIENT_TOKEN = oldClientToken;
   }
 });
 

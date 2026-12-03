@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "package_name": "LUMAE_V4_1_COLAB_RUNTIME_VERIFICATION",
+  "pinned_upstream_repo": "https://github.com/jayleicn/moment_detr.git",
+  "pinned_upstream_commit": "b7e553ac3b0c898ee6b85e03ee507c064eab89ca",
+  "remote_drive_status": "UNVERIFIED_LOCALLY_NO_DRIVE_AUTH",
+  "required_environment_variables": {
+    "MOMENT_DETR_ROOT": "/content/moment_detr",
+    "MOMENT_DETR_CHECKPOINT": "/content/drive/MyDrive/CV_Lumae/checkpoints/moment_detr/pretrained/model_best.ckpt",
+    "LUMAE_CHECKPOINT_SHA256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+    "LUMAE_API_TOKEN": "<set interactively via getpass; NEVER commit or hardcode>",
+    "LUMAE_API_HOST": "127.0.0.1 (or 0.0.0.0 only with LUMAE_API_TOKEN set)",
+    "LUMAE_API_PORT": "8000",
+    "LUMAE_ALLOWED_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000"
+  },
+  "assets": [
+    {
+      "local_path": "backend/colab/lumae_api.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/lumae_api.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 35463,
+      "sha256": "9a2a65987e98ed07f7a6d53d18c87266ce547c7b766c6d4eb73e7d749046a177",
+      "note": "Hardened V4/V4.1 FastAPI API v1 adapter"
+    },
+    {
+      "local_path": "backend/colab/model_manifest.json",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/model_manifest.json",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 610,
+      "sha256": "0374395935306688207c4b7f221f6db2306dc12f060401a8335ab9b8f163cf1e",
+      "note": "Frozen schema 1.0 model manifest + QVHighlights benchmark"
+    },
+    {
+      "local_path": "backend/colab/requirements.txt",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/requirements.txt",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 368,
+      "sha256": "45d31a31d6b3d8d914f888ca46b9379732e7e128e2eb274d1262f81b1a64cd39",
+      "note": "FastAPI/Uvicorn/multipart deps"
+    },
+    {
+      "local_path": "backend/colab/profile_runtime.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/profile_runtime.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 23087,
+      "sha256": "e9f679b2213837e7049fc0665d5e96da8cc3c4da069518cba9ffd259b7d7ef21",
+      "note": "V4.1 stage-instrumented GPU/CPU verification & profiling CLI"
+    },
+    {
+      "local_path": "research_outputs/p0_20261103_01/assets/M0_pretrained.ckpt",
+      "colab_or_drive_destination": "/content/drive/MyDrive/CV_Lumae/checkpoints/moment_detr/pretrained/model_best.ckpt",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 16952721,
+      "sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+      "note": "Approved M0 baseline Moment-DETR checkpoint (verify SHA-256 before load)"
+    },
+    {
+      "local_path": "local_data/cache/clip_weights/ViT-B-32.pt",
+      "colab_or_drive_destination": "/root/.cache/clip/ViT-B-32.pt",
+      "required": false,
+      "exists_locally": true,
+      "size_bytes": 353976522,
+      "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "note": "Optional offline cache of OpenAI CLIP ViT-B/32 (auto-downloaded & SHA-verified by clip.py if omitted)"
+    },
+    {
+      "local_path": "public/mock/perfume_ad.mp4",
+      "colab_or_drive_destination": "/content/lumae/public/mock/perfume_ad.mp4",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 4654843,
+      "sha256": "b8d8c1983a430133ae6c5215f32e9dedeeee627bdc13527c22912135f8e8ada4",
+      "note": "Approved 25s H.264 960x540 development fixture (Video A for S1/S2/S3/S5)"
+    },
+    {
+      "local_path": "public/lumae-demo.mp4",
+      "colab_or_drive_destination": "/content/lumae/public/lumae-demo.mp4",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 87715,
+      "sha256": "401bf3400b37d826c3faea6d02f769b12fa4864c1397b8413b07afb56dc7590c",
+      "note": "Approved 30s H.264 1280x720 development fixture (Video B for S4)"
+    }
+  ]
+}

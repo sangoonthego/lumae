@@ -394,10 +394,18 @@ def load_predictor(root: Path, checkpoint: Path, expected_sha256: str | None = N
             return original_builder(path, **kwargs)
 
     with patch.object(run, "build_inference_model", side_effect=safe_builder):
-        return run.MomentDETRPredictor(
+        predictor = run.MomentDETRPredictor(
             ckpt_path=str(trusted_path),
             device="cuda" if torch.cuda.is_available() else "cpu",
         )
+    # Enforce eval() explicitly: upstream run_on_video/clip/clip.py returns non-JIT CLIP in train mode.
+    if hasattr(predictor, "model") and callable(getattr(predictor.model, "eval", None)):
+        predictor.model.eval()
+    clip_wrap = getattr(predictor, "clip_extractor", None)
+    clip_mod = getattr(clip_wrap, "clip_extractor", None)
+    if clip_mod is not None and callable(getattr(clip_mod, "eval", None)):
+        clip_mod.eval()
+    return predictor
 
 
 def _safe_unlink(path: str | None) -> None:
