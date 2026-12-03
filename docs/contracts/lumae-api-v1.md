@@ -92,7 +92,14 @@ Any non-success response uses:
 }
 ```
 
-Valid codes: `VIDEO_TOO_LONG`, `UNSUPPORTED_VIDEO`, `INVALID_QUERY`, `MODEL_UNAVAILABLE`, `ANALYSIS_TIMEOUT`, `MALFORMED_RESPONSE`, `UNKNOWN_ERROR`. The frontend maps network failures to `MODEL_UNAVAILABLE`, timeouts to `ANALYSIS_TIMEOUT`, and invalid JSON/schema to `MALFORMED_RESPONSE`. It never silently switches to mock after a real request fails.
+Valid codes: `VIDEO_TOO_LONG`, `UNSUPPORTED_VIDEO`, `INVALID_QUERY`, `MODEL_UNAVAILABLE`, `ANALYSIS_TIMEOUT`, `MALFORMED_RESPONSE`, `UNKNOWN_ERROR`. Operational responses may also include an optional additive `error.detail_code` (for example `VIDEO_TOO_LARGE` with HTTP `413`, `CONCURRENCY_LIMIT` with HTTP `429`, `AUTH_REQUIRED` with HTTP `401`, `AUTH_MISCONFIGURED` / `MODEL_NOT_READY` / `WORKER_UNHEALTHY` / `GPU_OOM` with HTTP `503`, `INFERENCE_TIMEOUT` with HTTP `504`) while preserving the 7 frozen schema 1.0 `code` values. The frontend maps network failures to `MODEL_UNAVAILABLE`, timeouts to `ANALYSIS_TIMEOUT`, and invalid JSON/schema to `MALFORMED_RESPONSE`, and distinguishes explicit user cancellation locally without a mock fallback.
+
+## Operational bounds and authentication (v1 runtime)
+
+- Upload size limit: `150 MiB` (`157,286,400` bytes, configurable via `LUMAE_MAX_UPLOAD_BYTES`), enforced at ASGI ingress and during streaming.
+- Query limits: up to `16` queries per request (`LUMAE_MAX_QUERIES`), `512` characters per query (`LUMAE_MAX_QUERY_CHARS`).
+- Readiness: `GET /health` returns HTTP `200` only when the predictor is loaded and no timed-out worker is holding GPU ownership; otherwise HTTP `503`.
+- Authentication: when `LUMAE_API_TOKEN` is set, `LUMAE_REQUIRE_AUTH=true`, or `LUMAE_API_HOST` is non-loopback, `POST /api/v1/analyze` requires `Authorization: Bearer <token>` or `X-LUMAE-API-Key: <token>`. Browser clients should call the Next.js server-side proxy (`/api/lumae/*`) so tokens are never exposed in `NEXT_PUBLIC_*` bundles.
 
 ## Versioning and transport
 
