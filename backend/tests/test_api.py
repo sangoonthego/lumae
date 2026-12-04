@@ -1,4 +1,4 @@
-"""Contract, security, lifecycle, and reliability tests for lumae_api.py.
+"""Contract, security, lifecycle, and reliability tests for the canonical LUMAE backend.
 
 Note: These tests use FakePredictor and isolated fixtures; they verify API
 contracts, resource bounds, worker timeout ownership, and safe checkpoint
@@ -12,6 +12,8 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
+import sys
+import tempfile
 import threading
 import time
 import types
@@ -20,8 +22,15 @@ from fastapi.testclient import TestClient
 import pytest
 import torch
 
-from backend.colab import lumae_api as api
-
+from backend.app import config, main
+from backend.app.api.errors import error_response
+from backend.app.api.validation import validate_queries
+from backend.app.errors import ApiFailure
+from backend.app.inference.moment_detr import load_predictor
+from backend.app.infrastructure import video as video_infra
+from backend.app.infrastructure.checkpoint import verify_checkpoint_integrity
+from backend.app.manifest import MANIFEST
+from backend.app.services.predictions import adapt_predictions, interpretation
 
 QUERIES = [
     {"id": "hook", "query": "An opening", "intent": "hook_candidate"},
@@ -32,12 +41,12 @@ QUERIES = [
 
 
 def _make_runtime_ready(monkeypatch, predictor, device: str = "cpu") -> None:
-    monkeypatch.setattr(api.runtime, "predictor", predictor)
-    monkeypatch.setattr(api.runtime, "device", device)
-    monkeypatch.setattr(api.runtime, "_timed_out_inflight", False)
-    monkeypatch.setattr(api.runtime, "_waiting_count", 0)
-    monkeypatch.setattr(api.runtime, "_active_future", None)
-    monkeypatch.setattr(api.runtime, "load", lambda: None)
+    monkeypatch.setattr(main.runtime, "predictor", predictor)
+    monkeypatch.setattr(main.runtime, "device", device)
+    monkeypatch.setattr(main.runtime, "_timed_out_inflight", False)
+    monkeypatch.setattr(main.runtime, "_waiting_count", 0)
+    monkeypatch.setattr(main.runtime, "_active_future", None)
+    monkeypatch.setattr(main.runtime, "load", lambda: None)
 
 
 class _SimpleFakePredictor:
@@ -67,29 +76,27 @@ class _SimpleFakePredictor:
 
 
 def test_manifest_and_query_validation(monkeypatch):
-    assert api.MANIFEST["schema_version"] == "1.0"
-    assert api.MANIFEST["benchmark"]["MR_R1_0_5"] == 53.23
-    assert api.validate_queries(json.dumps(QUERIES)) == QUERIES
+    assert MANIFEST["schema_version"] == "1.0"
+    assert MANIFEST["benchmark"]["MR_R1_0_5"] == 53.23
+    assert validate_queries(json.dumps(QUERIES)) == QUERIES
     for bad in (
         "[]",
         "no JSON",
         json.dumps([{"id": "x", "query": " ", "intent": "custom"}]),
         json.dumps([QUERIES[0], QUERIES[0]]),
     ):
-        with pytest.raises(api.ApiFailure) as error:
-            api.validate_queries(bad)
+        with pytest.raises(ApiFailure) as error:
+            validate_queries(bad)
         assert error.value.code == "INVALID_QUERY"
 
-    # Excessive query count
     monkeypatch.setenv("LUMAE_MAX_QUERIES", "2")
-    with pytest.raises(api.ApiFailure) as too_many:
-        api.validate_queries(json.dumps(QUERIES[:3]))
+    with pytest.raises(ApiFailure) as too_many:
+        validate_queries(json.dumps(QUERIES[:3]))
     assert too_many.value.code == "INVALID_QUERY"
 
-    # Excessive query length
     monkeypatch.setenv("LUMAE_MAX_QUERY_CHARS", "10")
-    with pytest.raises(api.ApiFailure) as too_long:
-        api.validate_queries(json.dumps([{"id": "q1", "query": "x" * 11, "intent": "custom"}]))
+    with pytest.raises(ApiFailure) as too_long:
+        validate_queries(json.dumps([{"id": "q1", "query": "x" * 11, "intent": "custom"}]))
     assert too_long.value.code == "INVALID_QUERY"
 
 
@@ -116,50 +123,46 @@ def test_raw_conversion_sorting_zero_width_filtering_and_empty():
             "pred_saliency_scores": [],
         },
     ]
-    predictions = api.adapt_predictions(raw, QUERIES, 19.133)
-    # Zero-width [2.0, 2.0] and [0.0, 0.0] dropped; remaining windows sorted descending by confidence.
+    predictions = adapt_predictions(raw, QUERIES, 19.133)
     assert [w["confidence"] for w in predictions[0]["windows"]] == [0.9, 0.8]
     assert predictions[0]["raw_saliency_scores"] == [-0.8, 0.3]
     assert predictions[1]["windows"] == [{"start": 7.7, "end": 15.46, "confidence": 0.9275}]
     assert predictions[3]["windows"] == []
 
-    result = api.interpretation(predictions, 19.133)
+    result = interpretation(predictions, 19.133)
     assert result["hook"]["candidate"] == {"start": 1.0, "end": 3.0, "confidence": 0.8}
     assert result["core_action_region"] == {"provenance": "DERIVED", "start": 8.0, "end": 15.46}
 
     predictions[0]["windows"] = [{"start": 7.0, "end": 15.0, "confidence": 0.9}]
-    assert api.interpretation(predictions, 19.133)["hook"]["candidate"] is None
+    assert interpretation(predictions, 19.133)["hook"]["candidate"] is None
 
 
 def test_bad_raw_output_and_error_serialization():
-    # Out-of-bounds span
-    with pytest.raises(api.ApiFailure) as error:
-        api.adapt_predictions(
+    with pytest.raises(ApiFailure) as error:
+        adapt_predictions(
             [{"query": "An opening", "pred_relevant_windows": [[0, 200, 0.9]], "pred_saliency_scores": [-1]}],
             QUERIES[:1],
             20,
         )
     assert error.value.code == "MALFORMED_RESPONSE"
 
-    # Non-finite score
-    with pytest.raises(api.ApiFailure) as nan_err:
-        api.adapt_predictions(
+    with pytest.raises(ApiFailure) as nan_err:
+        adapt_predictions(
             [{"query": "An opening", "pred_relevant_windows": [[1, 3, float("nan")]], "pred_saliency_scores": [-1]}],
             QUERIES[:1],
             20,
         )
     assert nan_err.value.code == "MALFORMED_RESPONSE"
 
-    # Inverted span
-    with pytest.raises(api.ApiFailure) as inv_err:
-        api.adapt_predictions(
+    with pytest.raises(ApiFailure) as inv_err:
+        adapt_predictions(
             [{"query": "An opening", "pred_relevant_windows": [[5.0, 2.0, 0.8]], "pred_saliency_scores": [0.1]}],
             QUERIES[:1],
             20,
         )
     assert inv_err.value.code == "MALFORMED_RESPONSE"
 
-    response = api.error_response(api.ApiFailure("INVALID_QUERY", "Bad query"))
+    response = error_response(ApiFailure("INVALID_QUERY", "Bad query"))
     assert response.status_code == 400
     assert json.loads(response.body)["error"]["retryable"] is False
 
@@ -168,22 +171,21 @@ def test_api_smoke_health_readiness_and_cleanup(monkeypatch, tmp_path: Path):
     fake = _SimpleFakePredictor()
     _make_runtime_ready(monkeypatch, fake)
     monkeypatch.setattr(
-        api,
+        video_infra,
         "probe_video",
         lambda path, name: {"filename": name, "duration_seconds": 10, "width": 576, "height": 1024, "codec": "h264"},
     )
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
-    # Plant a stale temp file and confirm lifespan sweeps it on startup.
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     stale = tmp_path / "lumae_stale_old.mp4"
     stale.write_bytes(b"stale")
 
-    with TestClient(api.app) as client:
+    with TestClient(main.app) as client:
         assert not stale.exists()
         health = client.get("/health")
         assert health.status_code == 200
         assert health.json()["model_loaded"] is True
         assert health.json()["ready"] is True
-        assert client.get("/api/v1/model").json() == api.MANIFEST
+        assert client.get("/api/v1/model").json() == MANIFEST
         for _ in range(2):
             response = client.post(
                 "/api/v1/analyze",
@@ -212,9 +214,9 @@ def test_model_not_ready_returns_503_before_probe(monkeypatch, tmp_path: Path):
         probe_called = True
         return {}
 
-    monkeypatch.setattr(api, "probe_video", fail_if_called)
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
-    with TestClient(api.app) as client:
+    monkeypatch.setattr(video_infra, "probe_video", fail_if_called)
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
+    with TestClient(main.app) as client:
         h = client.get("/health")
         assert h.status_code == 503
         assert h.json()["ready"] is False
@@ -232,13 +234,13 @@ def test_model_not_ready_returns_503_before_probe(monkeypatch, tmp_path: Path):
 def test_duration_and_corrupt_video_guards_before_inference(monkeypatch, tmp_path: Path):
     fake = _SimpleFakePredictor()
     _make_runtime_ready(monkeypatch, fake)
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     monkeypatch.setattr(
-        api,
+        video_infra,
         "probe_video",
         lambda path, name: {"filename": name, "duration_seconds": 151, "width": 1, "height": 1, "codec": "h264"},
     )
-    with TestClient(api.app) as client:
+    with TestClient(main.app) as client:
         resp = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -248,7 +250,6 @@ def test_duration_and_corrupt_video_guards_before_inference(monkeypatch, tmp_pat
         assert resp.json()["error"]["code"] == "VIDEO_TOO_LONG"
         assert fake.calls == 0
 
-        # Unsupported extension
         bad_ext = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -257,7 +258,6 @@ def test_duration_and_corrupt_video_guards_before_inference(monkeypatch, tmp_pat
         assert bad_ext.status_code == 400
         assert bad_ext.json()["error"]["code"] == "UNSUPPORTED_VIDEO"
 
-        # Empty upload
         empty = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -270,11 +270,10 @@ def test_duration_and_corrupt_video_guards_before_inference(monkeypatch, tmp_pat
 def test_oversized_upload_rejected_at_streaming_and_ingress_limits(monkeypatch, tmp_path: Path):
     fake = _SimpleFakePredictor()
     _make_runtime_ready(monkeypatch, fake)
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     monkeypatch.setenv("LUMAE_MAX_UPLOAD_BYTES", "2048")
-    monkeypatch.setattr(api, "MULTIPART_OVERHEAD_BYTES", 512)
-    with TestClient(api.app) as client:
-        # Exceeds ingress limit (Content-Length > 2048 + 512)
+    monkeypatch.setattr(config, "MULTIPART_OVERHEAD_BYTES", 512)
+    with TestClient(main.app) as client:
         big = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -286,7 +285,6 @@ def test_oversized_upload_rejected_at_streaming_and_ingress_limits(monkeypatch, 
         assert fake.calls == 0
         assert list(tmp_path.glob("lumae_*.mp4")) == []
 
-        # Chunked streaming payload (no Content-Length header) is also rejected mid-stream with 413.
         def streamed_chunks():
             yield (
                 b"--abc\r\n"
@@ -309,14 +307,14 @@ def test_oversized_upload_rejected_at_streaming_and_ingress_limits(monkeypatch, 
 def test_token_authentication_and_non_local_fail_closed(monkeypatch, tmp_path: Path):
     fake = _SimpleFakePredictor()
     _make_runtime_ready(monkeypatch, fake)
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     monkeypatch.setattr(
-        api,
+        video_infra,
         "probe_video",
         lambda path, name: {"filename": name, "duration_seconds": 10, "width": 576, "height": 1024, "codec": "h264"},
     )
     monkeypatch.setenv("LUMAE_API_TOKEN", "secret-token-123")
-    with TestClient(api.app) as client:
+    with TestClient(main.app) as client:
         unauth = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -333,10 +331,9 @@ def test_token_authentication_and_non_local_fail_closed(monkeypatch, tmp_path: P
         )
         assert ok.status_code == 200
 
-    # Non-local host without token fails closed (503 AUTH_MISCONFIGURED).
     monkeypatch.delenv("LUMAE_API_TOKEN", raising=False)
     monkeypatch.setenv("LUMAE_API_HOST", "0.0.0.0")
-    with TestClient(api.app) as client:
+    with TestClient(main.app) as client:
         misconf = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -349,16 +346,16 @@ def test_token_authentication_and_non_local_fail_closed(monkeypatch, tmp_path: P
 def test_timeout_worker_ownership_health_degradation_and_recovery(monkeypatch, tmp_path: Path):
     slow = _SimpleFakePredictor(delay=5.0)
     _make_runtime_ready(monkeypatch, slow)
-    monkeypatch.setattr(api.runtime, "_executor", ThreadPoolExecutor(max_workers=1))
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.setattr(main.runtime, "_executor", ThreadPoolExecutor(max_workers=1))
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     monkeypatch.setattr(
-        api,
+        video_infra,
         "probe_video",
         lambda path, name: {"filename": name, "duration_seconds": 10, "width": 576, "height": 1024, "codec": "h264"},
     )
     monkeypatch.setenv("LUMAE_INFERENCE_TIMEOUT_SECONDS", "0.1")
 
-    with TestClient(api.app) as client:
+    with TestClient(main.app) as client:
         resp = client.post(
             "/api/v1/analyze",
             data={"queries": json.dumps(QUERIES[:1])},
@@ -368,8 +365,6 @@ def test_timeout_worker_ownership_health_degradation_and_recovery(monkeypatch, t
         assert resp.json()["error"]["code"] == "ANALYSIS_TIMEOUT"
         assert resp.json()["error"]["retryable"] is True
 
-        # Worker still owns the temp file and GPU; /health must report 503 unhealthy
-        # and new requests must be rejected cleanly instead of spawning unbounded threads.
         assert slow.entered.wait(timeout=1.0)
         temp_path = Path(slow.paths[0])
         assert temp_path.exists(), "Temp file must remain alive while worker still reads it"
@@ -386,10 +381,9 @@ def test_timeout_worker_ownership_health_degradation_and_recovery(monkeypatch, t
         assert rejected.status_code == 503
         assert rejected.json()["error"]["detail_code"] == "WORKER_UNHEALTHY"
 
-        # Let worker finish cleanly; temp file is unlinked by worker and readiness recovers.
         slow.release.set()
         deadline = time.time() + 2.0
-        while time.time() < deadline and (temp_path.exists() or not api.runtime.is_ready()):
+        while time.time() < deadline and (temp_path.exists() or not main.runtime.is_ready()):
             time.sleep(0.02)
         assert not temp_path.exists()
         assert client.get("/health").status_code == 200
@@ -398,15 +392,14 @@ def test_timeout_worker_ownership_health_degradation_and_recovery(monkeypatch, t
 def test_concurrency_saturation_returns_429(monkeypatch, tmp_path: Path):
     fake = _SimpleFakePredictor()
     _make_runtime_ready(monkeypatch, fake)
-    monkeypatch.setattr(api.tempfile, "tempdir", str(tmp_path))
+    monkeypatch.setattr(tempfile, "tempdir", str(tmp_path))
     monkeypatch.setenv("LUMAE_MAX_WAITING_REQUESTS", "0")
 
-    # Simulate an active in-flight worker future.
-    api.runtime.ensure_executor()
-    busy_future = api.runtime._executor.submit(time.sleep, 0.2)
-    monkeypatch.setattr(api.runtime, "_active_future", busy_future)
+    main.runtime.ensure_executor()
+    busy_future = main.runtime._executor.submit(time.sleep, 0.2)
+    monkeypatch.setattr(main.runtime, "_active_future", busy_future)
     try:
-        with TestClient(api.app) as client:
+        with TestClient(main.app) as client:
             resp = client.post(
                 "/api/v1/analyze",
                 data={"queries": json.dumps(QUERIES[:1])},
@@ -424,12 +417,10 @@ def test_safe_checkpoint_verification_and_weights_only_true(monkeypatch, tmp_pat
     torch.save({"opt": argparse.Namespace(v_feat_dim=514), "model": {"w": torch.ones(2)}}, ckpt_path)
     actual_sha = hashlib.sha256(ckpt_path.read_bytes()).hexdigest()
 
-    # Mismatched digest is rejected before any torch.load.
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
-        api.verify_checkpoint_integrity(ckpt_path, "0" * 64)
-    assert api.verify_checkpoint_integrity(ckpt_path, actual_sha) == actual_sha
+        verify_checkpoint_integrity(ckpt_path, "0" * 64)
+    assert verify_checkpoint_integrity(ckpt_path, actual_sha) == actual_sha
 
-    # Verify load_predictor enforces weights_only=True with safe_globals([argparse.Namespace]).
     observed_weights_only = []
     fake_root = tmp_path / "moment_detr"
     fake_root.mkdir()
@@ -461,10 +452,11 @@ def test_safe_checkpoint_verification_and_weights_only_true(monkeypatch, tmp_pat
         return real_load(candidate, *args, **kwargs)
 
     monkeypatch.setattr(torch, "load", spy_load)
-    monkeypatch.setitem(api.sys.modules, "run_on_video", fake_pkg)
-    monkeypatch.setitem(api.sys.modules, "run_on_video.run", fake_run)
-    monkeypatch.setitem(api.sys.modules, "run_on_video.model_utils", fake_model_utils)
+    monkeypatch.setitem(sys.modules, "run_on_video", fake_pkg)
+    monkeypatch.setitem(sys.modules, "run_on_video.run", fake_run)
+    monkeypatch.setitem(sys.modules, "run_on_video.model_utils", fake_model_utils)
 
-    predictor = api.load_predictor(fake_root, ckpt_path, expected_sha256=actual_sha)
+    predictor = load_predictor(fake_root, ckpt_path, expected_sha256=actual_sha, device="cpu")
     assert observed_weights_only == [True]
+    assert predictor.device == "cpu"
     assert predictor.loaded["opt"].v_feat_dim == 514

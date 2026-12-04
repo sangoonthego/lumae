@@ -1,0 +1,1056 @@
+{
+  "schema_version": "1.0",
+  "variant": "optimized_visual_feature_cache",
+  "environment": {
+    "mode": "pinned",
+    "device": "cpu",
+    "cuda_available": false,
+    "gpu_name": null,
+    "python_version": "3.13.2",
+    "torch_version": "2.8.0+cpu",
+    "cpu_count": 8,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checkpoint_sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+    "warmup_runs": 2,
+    "measured_runs": 10,
+    "videos": {
+      "video_a": {
+        "filename": "perfume_ad.mp4",
+        "sha256": "b8d8c1983a430133ae6c5215f32e9dedeeee627bdc13527c22912135f8e8ada4",
+        "bytes": 4654843,
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_b": {
+        "filename": "lumae-demo.mp4",
+        "sha256": "401bf3400b37d826c3faea6d02f769b12fa4864c1397b8413b07afb56dc7590c",
+        "bytes": 87715,
+        "duration_seconds": 30.0,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      }
+    }
+  },
+  "startup_timings_ms": {
+    "checkpoint_verify_ms": 36.1,
+    "model_load_ms": 168.09,
+    "clip_init_ms": 2848.06,
+    "warmup_ms": 78.08
+  },
+  "scenarios": {
+    "B1_new_video_1q_cold_cache": {
+      "description": "New video, 1 query (cold feature cache vs uncached baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 1,
+      "cache_statuses": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "total_ms": {
+        "n": 5,
+        "median_ms": 2004.66,
+        "mean_ms": 1977.64,
+        "min_ms": 1633.89,
+        "max_ms": 2328.15,
+        "stdev_ms": 270.7,
+        "raw_ms": [
+          2004.66,
+          1633.89,
+          2328.15,
+          2120.09,
+          1801.39
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 5,
+        "median_ms": 1888.39,
+        "mean_ms": 1877.94,
+        "min_ms": 1551.42,
+        "max_ms": 2208.48,
+        "stdev_ms": 251.88,
+        "raw_ms": [
+          1888.39,
+          1551.42,
+          2208.48,
+          2007.99,
+          1733.41
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 5,
+        "median_ms": 0.18,
+        "mean_ms": 0.2,
+        "min_ms": 0.15,
+        "max_ms": 0.26,
+        "stdev_ms": 0.05,
+        "raw_ms": [
+          0.25,
+          0.18,
+          0.15,
+          0.26,
+          0.16
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 5,
+        "median_ms": 97.8,
+        "mean_ms": 86.95,
+        "min_ms": 59.6,
+        "max_ms": 102.66,
+        "stdev_ms": 19.47,
+        "raw_ms": [
+          101.55,
+          73.16,
+          102.66,
+          97.8,
+          59.6
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 5,
+        "median_ms": 12.3,
+        "mean_ms": 10.86,
+        "min_ms": 7.23,
+        "max_ms": 14.85,
+        "stdev_ms": 3.38,
+        "raw_ms": [
+          12.5,
+          7.41,
+          14.85,
+          12.3,
+          7.23
+        ]
+      },
+      "invocations": {
+        "decode_visual": 5,
+        "text_encode": 5,
+        "grounding": 5
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 26624,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 0,
+        "misses": 5,
+        "hit_rate": 0.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 0.88,
+      "latency_reduction_pct": -14.18
+    },
+    "B2_same_video_diff_query_warm": {
+      "description": "Same video, different query across requests (warm hit vs baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 1,
+      "cache_statuses": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "total_ms": {
+        "n": 10,
+        "median_ms": 79.46,
+        "mean_ms": 93.2,
+        "min_ms": 53.38,
+        "max_ms": 241.14,
+        "stdev_ms": 53.48,
+        "raw_ms": [
+          66.19,
+          81.78,
+          79.18,
+          87.51,
+          79.73,
+          72.7,
+          53.38,
+          241.14,
+          100.24,
+          70.13
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "stdev_ms": 0.0,
+        "raw_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 10,
+        "median_ms": 0.14,
+        "mean_ms": 0.15,
+        "min_ms": 0.11,
+        "max_ms": 0.17,
+        "stdev_ms": 0.02,
+        "raw_ms": [
+          0.13,
+          0.16,
+          0.14,
+          0.17,
+          0.14,
+          0.11,
+          0.13,
+          0.17,
+          0.16,
+          0.14
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 69.06,
+        "mean_ms": 83.14,
+        "min_ms": 47.0,
+        "max_ms": 222.05,
+        "stdev_ms": 50.06,
+        "raw_ms": [
+          58.96,
+          72.1,
+          68.33,
+          76.65,
+          69.78,
+          64.91,
+          47.0,
+          222.05,
+          89.34,
+          62.25
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 9.07,
+        "mean_ms": 9.27,
+        "min_ms": 5.75,
+        "max_ms": 18.2,
+        "stdev_ms": 3.48,
+        "raw_ms": [
+          6.6,
+          8.87,
+          9.92,
+          9.61,
+          9.27,
+          7.17,
+          5.75,
+          18.2,
+          10.1,
+          7.23
+        ]
+      },
+      "invocations": {
+        "decode_visual": 0,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 26624,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 10,
+        "misses": 0,
+        "hit_rate": 1.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 19.27,
+      "latency_reduction_pct": 94.81
+    },
+    "B3_same_video_same_query_warm": {
+      "description": "Same video, identical repeated query (warm hit vs baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 1,
+      "cache_statuses": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "total_ms": {
+        "n": 10,
+        "median_ms": 79.15,
+        "mean_ms": 95.15,
+        "min_ms": 75.97,
+        "max_ms": 161.15,
+        "stdev_ms": 31.77,
+        "raw_ms": [
+          78.9,
+          79.39,
+          78.24,
+          76.19,
+          161.15,
+          83.02,
+          94.73,
+          76.69,
+          147.25,
+          75.97
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "stdev_ms": 0.0,
+        "raw_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 10,
+        "median_ms": 0.15,
+        "mean_ms": 0.19,
+        "min_ms": 0.13,
+        "max_ms": 0.33,
+        "stdev_ms": 0.07,
+        "raw_ms": [
+          0.15,
+          0.15,
+          0.15,
+          0.13,
+          0.33,
+          0.16,
+          0.23,
+          0.15,
+          0.28,
+          0.18
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 69.16,
+        "mean_ms": 81.59,
+        "min_ms": 66.59,
+        "max_ms": 142.27,
+        "stdev_ms": 25.94,
+        "raw_ms": [
+          68.88,
+          68.05,
+          69.45,
+          66.59,
+          142.27,
+          72.6,
+          75.99,
+          68.03,
+          115.96,
+          68.12
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 9.46,
+        "mean_ms": 12.68,
+        "min_ms": 6.97,
+        "max_ms": 29.78,
+        "stdev_ms": 7.15,
+        "raw_ms": [
+          9.31,
+          10.47,
+          8.04,
+          8.96,
+          17.81,
+          9.6,
+          17.8,
+          8.01,
+          29.78,
+          6.97
+        ]
+      },
+      "invocations": {
+        "decode_visual": 0,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 26624,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 10,
+        "misses": 0,
+        "hit_rate": 1.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 20.08,
+      "latency_reduction_pct": 95.02
+    },
+    "B4_same_video_multi_3q_warm": {
+      "description": "Same video, 3 queries within one request (warm hit vs baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 3,
+      "cache_statuses": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "total_ms": {
+        "n": 10,
+        "median_ms": 181.32,
+        "mean_ms": 233.86,
+        "min_ms": 147.64,
+        "max_ms": 590.66,
+        "stdev_ms": 135.45,
+        "raw_ms": [
+          196.61,
+          590.66,
+          187.16,
+          171.63,
+          209.96,
+          175.49,
+          157.59,
+          171.67,
+          147.64,
+          330.23
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "stdev_ms": 0.0,
+        "raw_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 10,
+        "median_ms": 0.18,
+        "mean_ms": 0.17,
+        "min_ms": 0.12,
+        "max_ms": 0.19,
+        "stdev_ms": 0.02,
+        "raw_ms": [
+          0.18,
+          0.19,
+          0.16,
+          0.19,
+          0.18,
+          0.15,
+          0.19,
+          0.12,
+          0.16,
+          0.18
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 162.68,
+        "mean_ms": 212.7,
+        "min_ms": 132.69,
+        "max_ms": 532.85,
+        "stdev_ms": 122.84,
+        "raw_ms": [
+          180.35,
+          532.85,
+          168.67,
+          155.11,
+          189.72,
+          156.45,
+          145.47,
+          156.69,
+          132.69,
+          308.97
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 15.53,
+        "mean_ms": 19.49,
+        "min_ms": 10.86,
+        "max_ms": 55.39,
+        "stdev_ms": 12.9,
+        "raw_ms": [
+          14.41,
+          55.39,
+          16.56,
+          14.5,
+          18.54,
+          17.63,
+          10.86,
+          13.89,
+          13.21,
+          19.91
+        ]
+      },
+      "invocations": {
+        "decode_visual": 0,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 26624,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 10,
+        "misses": 0,
+        "hit_rate": 1.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 10.64,
+      "latency_reduction_pct": 90.61
+    },
+    "B5_diff_video_same_query_miss": {
+      "description": "Different video, same query (cache miss after Video A cached)",
+      "video": "lumae-demo.mp4",
+      "query_count": 1,
+      "cache_statuses": [
+        "miss",
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "total_ms": {
+        "n": 5,
+        "median_ms": 2044.67,
+        "mean_ms": 2052.25,
+        "min_ms": 1524.79,
+        "max_ms": 2735.33,
+        "stdev_ms": 441.61,
+        "raw_ms": [
+          1524.79,
+          2735.33,
+          2088.33,
+          2044.67,
+          1868.12
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 5,
+        "median_ms": 1923.82,
+        "mean_ms": 1937.64,
+        "min_ms": 1443.96,
+        "max_ms": 2571.6,
+        "stdev_ms": 412.87,
+        "raw_ms": [
+          1443.96,
+          2571.6,
+          1992.79,
+          1923.82,
+          1756.03
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 5,
+        "median_ms": 0.15,
+        "mean_ms": 0.15,
+        "min_ms": 0.13,
+        "max_ms": 0.17,
+        "stdev_ms": 0.01,
+        "raw_ms": [
+          0.17,
+          0.16,
+          0.15,
+          0.13,
+          0.15
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 5,
+        "median_ms": 99.19,
+        "mean_ms": 97.76,
+        "min_ms": 68.9,
+        "max_ms": 141.46,
+        "stdev_ms": 28.7,
+        "raw_ms": [
+          68.9,
+          141.46,
+          75.19,
+          104.07,
+          99.19
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 5,
+        "median_ms": 11.44,
+        "mean_ms": 11.89,
+        "min_ms": 7.23,
+        "max_ms": 17.44,
+        "stdev_ms": 4.22,
+        "raw_ms": [
+          7.23,
+          17.44,
+          14.7,
+          11.44,
+          8.64
+        ]
+      },
+      "invocations": {
+        "decode_visual": 5,
+        "text_encode": 5,
+        "grounding": 5
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 30720,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 0,
+        "misses": 5,
+        "hit_rate": 0.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 0.97,
+      "latency_reduction_pct": -3.15
+    },
+    "B6_longer_video_30s_warm": {
+      "description": "Longer approved development video (30s, 15 frames, warm hit vs baseline)",
+      "video": "lumae-demo.mp4",
+      "query_count": 1,
+      "cache_statuses": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "total_ms": {
+        "n": 10,
+        "median_ms": 112.66,
+        "mean_ms": 120.47,
+        "min_ms": 98.0,
+        "max_ms": 162.72,
+        "stdev_ms": 22.5,
+        "raw_ms": [
+          162.72,
+          111.0,
+          98.0,
+          114.31,
+          150.45,
+          115.19,
+          107.51,
+          140.45,
+          101.99,
+          103.06
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "stdev_ms": 0.0,
+        "raw_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 10,
+        "median_ms": 0.17,
+        "mean_ms": 0.17,
+        "min_ms": 0.11,
+        "max_ms": 0.24,
+        "stdev_ms": 0.04,
+        "raw_ms": [
+          0.17,
+          0.17,
+          0.11,
+          0.2,
+          0.24,
+          0.18,
+          0.12,
+          0.16,
+          0.16,
+          0.16
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 98.41,
+        "mean_ms": 106.18,
+        "min_ms": 88.06,
+        "max_ms": 144.54,
+        "stdev_ms": 20.66,
+        "raw_ms": [
+          144.54,
+          96.96,
+          89.17,
+          102.68,
+          135.31,
+          99.86,
+          92.77,
+          123.38,
+          88.06,
+          89.1
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 13.67,
+        "mean_ms": 13.4,
+        "min_ms": 8.17,
+        "max_ms": 17.27,
+        "stdev_ms": 2.61,
+        "raw_ms": [
+          17.27,
+          13.31,
+          8.17,
+          10.58,
+          14.03,
+          14.56,
+          14.03,
+          16.25,
+          12.68,
+          13.15
+        ]
+      },
+      "invocations": {
+        "decode_visual": 0,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 30720,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 10,
+        "misses": 0,
+        "hit_rate": 1.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 18.33,
+      "latency_reduction_pct": 94.55
+    },
+    "B7_same_bytes_diff_filename_warm": {
+      "description": "Identical video bytes under different filename (content-addressed warm hit)",
+      "video": "renamed_perfume_copy.mp4",
+      "query_count": 1,
+      "cache_statuses": [
+        "hit",
+        "hit",
+        "hit",
+        "hit",
+        "hit"
+      ],
+      "total_ms": {
+        "n": 5,
+        "median_ms": 142.61,
+        "mean_ms": 150.39,
+        "min_ms": 125.69,
+        "max_ms": 177.18,
+        "stdev_ms": 23.49,
+        "raw_ms": [
+          173.27,
+          177.18,
+          125.69,
+          142.61,
+          133.2
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 5,
+        "median_ms": 0.0,
+        "mean_ms": 0.0,
+        "min_ms": 0.0,
+        "max_ms": 0.0,
+        "stdev_ms": 0.0,
+        "raw_ms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "cache_lookup_ms": {
+        "n": 5,
+        "median_ms": 0.18,
+        "mean_ms": 0.21,
+        "min_ms": 0.15,
+        "max_ms": 0.27,
+        "stdev_ms": 0.06,
+        "raw_ms": [
+          0.17,
+          0.27,
+          0.26,
+          0.18,
+          0.15
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 5,
+        "median_ms": 129.81,
+        "mean_ms": 133.38,
+        "min_ms": 108.4,
+        "max_ms": 157.15,
+        "stdev_ms": 20.27,
+        "raw_ms": [
+          150.44,
+          157.15,
+          108.4,
+          129.81,
+          121.12
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 5,
+        "median_ms": 16.19,
+        "mean_ms": 15.89,
+        "min_ms": 11.37,
+        "max_ms": 21.6,
+        "stdev_ms": 4.36,
+        "raw_ms": [
+          21.6,
+          18.44,
+          16.19,
+          11.86,
+          11.37
+        ]
+      },
+      "invocations": {
+        "decode_visual": 0,
+        "text_encode": 5,
+        "grounding": 5
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 16,
+        "accounted_bytes": 26624,
+        "max_bytes": 33554432,
+        "ttl_seconds": 1800.0,
+        "hits": 5,
+        "misses": 0,
+        "hit_rate": 1.0,
+        "evictions": 0,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      },
+      "speedup_vs_baseline": 17.3,
+      "latency_reduction_pct": 94.22
+    },
+    "B9_alternating_under_pressure": {
+      "description": "Alternating Video A / Video B under max_entries=1 cache pressure",
+      "total_ms": {
+        "n": 4,
+        "median_ms": 2061.77,
+        "mean_ms": 2031.82,
+        "min_ms": 1784.54,
+        "max_ms": 2219.21,
+        "stdev_ms": 181.23,
+        "raw_ms": [
+          2046.26,
+          2219.21,
+          2077.28,
+          1784.54
+        ]
+      },
+      "invocations": {
+        "decode_visual": 4,
+        "grounding": 4
+      },
+      "cache_stats": {
+        "enabled": true,
+        "entries": 1,
+        "max_entries": 1,
+        "accounted_bytes": 30720,
+        "max_bytes": 33554432,
+        "ttl_seconds": 600.0,
+        "hits": 0,
+        "misses": 4,
+        "hit_rate": 0.0,
+        "evictions": 3,
+        "expirations": 0,
+        "oversized_rejected": 0,
+        "invalid_rejected": 0
+      },
+      "speedup_vs_baseline": 1.08
+    }
+  },
+  "http_loopback_b8": {
+    "video_bytes": 4654843,
+    "b8_concurrent_pair": {
+      "statuses": [
+        200,
+        200
+      ],
+      "request_ms": [
+        2217.44,
+        2084.41
+      ],
+      "combined_wall_ms": 2220.0,
+      "decode_visual_invocations_total": 1,
+      "grounding_invocations_total": 2,
+      "cache_hits": 1,
+      "cache_misses": 1
+    },
+    "http_warm_cache": {
+      "n": 5,
+      "median_ms": 288.32,
+      "mean_ms": 344.25,
+      "min_ms": 277.91,
+      "max_ms": 515.67,
+      "stdev_ms": 100.19,
+      "raw_ms": [
+        288.32,
+        351.56,
+        277.91,
+        287.79,
+        515.67
+      ]
+    },
+    "http_uncached_baseline": {
+      "n": 5,
+      "median_ms": 2087.14,
+      "mean_ms": 2135.43,
+      "min_ms": 1981.39,
+      "max_ms": 2321.06,
+      "stdev_ms": 140.05,
+      "raw_ms": [
+        2321.06,
+        2238.11,
+        2049.46,
+        1981.39,
+        2087.14
+      ]
+    },
+    "http_speedup_ratio": 7.24
+  }
+}

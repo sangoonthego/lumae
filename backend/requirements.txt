@@ -1,0 +1,9 @@
+# Thin FastAPI serving requirements — synchronized with root pyproject.toml [project.optional-dependencies].serving
+# Canonical source of truth: pyproject.toml (`pip install -e ".[serving]"`).
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+python-multipart>=0.0.9,<1
+
+# Note: Real model inference additionally requires the Moment-DETR runtime stack
+# (torch, numpy, ftfy, regex, ffmpeg-python, easydict, tqdm) plus system ffmpeg/ffprobe.
+# Contract and unit tests additionally require pytest and httpx (`pip install -e ".[dev]"`).

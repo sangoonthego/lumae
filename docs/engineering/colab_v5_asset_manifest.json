@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "package_name": "LUMAE_V5_COLAB_RUNTIME_OPTIMIZATION",
+  "supersedes_for_v5_only": "docs/engineering/colab_v4_1_asset_manifest.json (preserved untouched)",
+  "pinned_upstream_repo": "https://github.com/jayleicn/moment_detr.git",
+  "pinned_upstream_commit": "b7e553ac3b0c898ee6b85e03ee507c064eab89ca",
+  "gpu_results_status": "PENDING_COLAB_GPU_EXECUTION",
+  "required_environment_variables": {
+    "MOMENT_DETR_ROOT": "/content/moment_detr",
+    "MOMENT_DETR_CHECKPOINT": "/content/drive/MyDrive/CV_Lumae/checkpoints/moment_detr/pretrained/model_best.ckpt",
+    "LUMAE_CHECKPOINT_SHA256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+    "LUMAE_API_TOKEN": "<set interactively via getpass; NEVER commit or hardcode>",
+    "LUMAE_API_HOST": "0.0.0.0 (only with LUMAE_API_TOKEN set) or 127.0.0.1",
+    "LUMAE_API_PORT": "8000",
+    "LUMAE_FEATURE_CACHE_ENABLED": "true",
+    "LUMAE_FEATURE_CACHE_MAX_ENTRIES": "64",
+    "LUMAE_FEATURE_CACHE_MAX_BYTES": "67108864",
+    "LUMAE_FEATURE_CACHE_TTL_S": "1800",
+    "LUMAE_ALLOWED_ORIGINS": "http://localhost:3000,http://127.0.0.1:3000"
+  },
+  "assets": [
+    {
+      "local_path": "backend/colab/feature_cache.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/feature_cache.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 13414,
+      "sha256": "22627f10404773fc9d22bb8c70ad6130d1c1b8e1f376366e5622321ce138a21f",
+      "note": "V5 bounded versioned LRU+TTL visual feature cache"
+    },
+    {
+      "local_path": "backend/colab/runtime_adapter.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/runtime_adapter.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 22213,
+      "sha256": "763822c9909593616d592ec21203b855a290c972e23e4989698c7e410468d343",
+      "note": "V5 thin serving adapter separating visual encoding from grounding"
+    },
+    {
+      "local_path": "backend/colab/lumae_api.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/lumae_api.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 39848,
+      "sha256": "94f7ee74626ddac0b7c449a7108284154a4737c024a163c5ad63817bdd703758",
+      "note": "V5 FastAPI API v1 adapter with streaming SHA-256, auth-scoped feature cache, and protected diagnostics"
+    },
+    {
+      "local_path": "backend/colab/benchmark_v5.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/benchmark_v5.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 29121,
+      "sha256": "de3f80cf966b842b4b7b0879ef152b2d4cbe40fb5d0d0ca5a6fbef02b535385d",
+      "note": "V5 interleaved CPU/GPU benchmark and numerical parity CLI"
+    },
+    {
+      "local_path": "backend/colab/test_feature_cache.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/test_feature_cache.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 17936,
+      "sha256": "91e582b59c981deda5eae10c4f5c177967f22b613dd6ef409581fa582a95d1b2",
+      "note": "V5 cache, concurrency, security, and parity test suite"
+    },
+    {
+      "local_path": "backend/colab/test_lumae_api.py",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/test_lumae_api.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 18799,
+      "sha256": "92de52ae2937f99032a2c8a5684ab5bf5ad98050117f9fc0d4a6682e59a2e54a",
+      "note": "V4/V5 FastAPI contract and fault-injection regression suite"
+    },
+    {
+      "local_path": "backend/colab/model_manifest.json",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/model_manifest.json",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 610,
+      "sha256": "0374395935306688207c4b7f221f6db2306dc12f060401a8335ab9b8f163cf1e",
+      "note": "Frozen schema 1.0 model manifest + QVHighlights benchmark"
+    },
+    {
+      "local_path": "backend/colab/requirements.txt",
+      "colab_or_drive_destination": "/content/lumae/backend/colab/requirements.txt",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 368,
+      "sha256": "45d31a31d6b3d8d914f888ca46b9379732e7e128e2eb274d1262f81b1a64cd39",
+      "note": "FastAPI/Uvicorn/multipart deps"
+    },
+    {
+      "local_path": "backend/colab/LUMAE_V5_Colab_Runtime_Optimization.ipynb",
+      "colab_or_drive_destination": "/content/drive/MyDrive/CV_Lumae/notebooks/LUMAE_V5_Colab_Runtime_Optimization.ipynb",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 14469,
+      "sha256": "188bf136eb530a3e8918e07f831c93c0de0e3e2bc69508f7015e2085a95c7f02",
+      "note": "V5 Colab GPU verification, parity, benchmark, and deployment notebook"
+    },
+    {
+      "local_path": "research_outputs/p0_20261103_01/assets/M0_pretrained.ckpt",
+      "colab_or_drive_destination": "/content/drive/MyDrive/CV_Lumae/checkpoints/moment_detr/pretrained/model_best.ckpt",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 16952721,
+      "sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+      "note": "Approved M0 baseline Moment-DETR checkpoint (SHA-256 verified before load)"
+    },
+    {
+      "local_path": "local_data/cache/clip_weights/ViT-B-32.pt",
+      "colab_or_drive_destination": "/root/.cache/clip/ViT-B-32.pt",
+      "required": false,
+      "exists_locally": true,
+      "size_bytes": 353976522,
+      "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "note": "Optional offline OpenAI CLIP ViT-B/32 weights cache"
+    },
+    {
+      "local_path": "public/mock/perfume_ad.mp4",
+      "colab_or_drive_destination": "/content/lumae/public/mock/perfume_ad.mp4",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 4654843,
+      "sha256": "b8d8c1983a430133ae6c5215f32e9dedeeee627bdc13527c22912135f8e8ada4",
+      "note": "Approved 25s 960x540 H.264 dev fixture (Video A)"
+    },
+    {
+      "local_path": "public/lumae-demo.mp4",
+      "colab_or_drive_destination": "/content/lumae/public/lumae-demo.mp4",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 87715,
+      "sha256": "401bf3400b37d826c3faea6d02f769b12fa4864c1397b8413b07afb56dc7590c",
+      "note": "Approved 30s 1280x720 H.264 dev fixture (Video B)"
+    }
+  ]
+}

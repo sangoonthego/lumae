@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "doctor": "python backend/scripts/doctor.py",
     "dev": "next dev",
+    "dev:backend": "python backend/scripts/run_backend.py",
+    "dev:full": "node scripts/dev_launcher.mjs full",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

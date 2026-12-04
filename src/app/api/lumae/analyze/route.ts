@@ -1,8 +1,20 @@
-import { proxyErrorJson, upstreamApiBase, upstreamAuthHeaders } from "@/lib/serverProxy";
+import {
+  checkProxyContentLength,
+  proxyErrorJson,
+  upstreamApiBase,
+  upstreamAuthHeaders,
+  verifyProxyClientAuth,
+} from "@/lib/serverProxy";
 
 const PROXY_TIMEOUT_MS = Number(process.env.LUMAE_PROXY_TIMEOUT_MS) || 195_000;
 
 export async function POST(request: Request) {
+  const authDenied = verifyProxyClientAuth(request);
+  if (authDenied) return authDenied;
+
+  const sizeDenied = checkProxyContentLength(request);
+  if (sizeDenied) return sizeDenied;
+
   const base = upstreamApiBase();
   if (!base) {
     return proxyErrorJson("MODEL_UNAVAILABLE", "Server proxy backend URL is not configured (set LUMAE_API_BASE_URL).", true, 503);
