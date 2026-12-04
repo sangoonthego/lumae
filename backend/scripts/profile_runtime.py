@@ -12,6 +12,7 @@ Strictly uses development/synthetic MP4 fixtures — never touches locked Test-3
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 from pathlib import Path
@@ -25,7 +26,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from backend.app.config import DEFAULT_M0_CHECKPOINT_SHA256
+from backend.app.config import DEFAULT_M0_CHECKPOINT_SHA256, load_backend_env
 from backend.app.inference.feature_cache import (
     DEFAULT_CLIP_MEAN,
     DEFAULT_CLIP_STD,
@@ -33,6 +34,7 @@ from backend.app.inference.feature_cache import (
 )
 from backend.app.inference.moment_detr import load_predictor
 from backend.app.infrastructure.checkpoint import compute_file_sha256, verify_checkpoint_integrity
+from backend.app.infrastructure.device import resolve_runtime_device
 from backend.app.infrastructure.video import decode_video_ffmpeg_rgb24, probe_video
 from backend.app.manifest import MODEL
 from backend.app.services.predictions import adapt_predictions, interpretation
@@ -99,11 +101,13 @@ class PinnedMomentDETRRunner:
         self.clip_weights_sha256 = clip_sha
 
         # 2. Load Moment-DETR safely with weights_only=True + safe_globals([argparse.Namespace])
+        if not upstream_root.is_dir():
+            raise FileNotFoundError(f"Moment-DETR upstream directory not found: {upstream_root}")
         upstream_str = str(upstream_root.resolve())
         if upstream_str not in sys.path:
             sys.path.insert(0, upstream_str)
-        from moment_detr.model import build_model
-        from moment_detr.span_utils import span_cxw_to_xx
+        build_model = importlib.import_module("moment_detr.model").build_model
+        span_cxw_to_xx = importlib.import_module("moment_detr.span_utils").span_cxw_to_xx
 
         self._span_cxw_to_xx = span_cxw_to_xx
 
@@ -124,10 +128,14 @@ class PinnedMomentDETRRunner:
         self.timings["model_load_ms"] = round((time.perf_counter() - t0) * 1000, 2)
 
         # 3. Load pinned Moment-DETR CLIP ViT-B/32
+        if not clip_source_root.is_dir():
+            raise FileNotFoundError(f"Pinned CLIP source directory not found: {clip_source_root}")
         clip_str = str(clip_source_root.resolve())
         if clip_str not in sys.path:
             sys.path.insert(0, clip_str)
-        from run_on_video.clip.clip import load as clip_load, tokenize as clip_tokenize
+        clip_mod = importlib.import_module("run_on_video.clip.clip")
+        clip_load = clip_mod.load
+        clip_tokenize = clip_mod.tokenize
 
         t0 = time.perf_counter()
         clip_model, _ = clip_load(str(clip_weights.resolve()), device=self.device, jit=False)
@@ -297,7 +305,7 @@ class PinnedMomentDETRRunner:
 def run_benchmark_suite(args: argparse.Namespace) -> dict[str, Any]:
     video_a = Path(args.video_a).resolve()
     video_b = Path(args.video_b).resolve()
-    device_str = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    device_str = resolve_runtime_device(args.device or "auto")
 
     env_info: dict[str, Any] = {
         "python": platform.python_version(),
@@ -486,14 +494,24 @@ def run_benchmark_suite(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def main() -> None:
+    load_backend_env()
     parser = argparse.ArgumentParser(description="LUMAE Real Inference Verification & Stage Profiler")
     parser.add_argument("--mode", choices=("pinned", "official"), default="pinned")
     parser.add_argument("--device", default=None, help="cuda or cpu (auto-detected if omitted)")
     parser.add_argument("--video-a", default="public/mock/perfume_ad.mp4")
     parser.add_argument("--video-b", default="public/lumae-demo.mp4")
-    parser.add_argument("--checkpoint", default="research_outputs/p0_20261103_01/assets/M0_pretrained.ckpt")
-    parser.add_argument("--checkpoint-sha256", default=DEFAULT_M0_CHECKPOINT_SHA256)
-    parser.add_argument("--upstream-root", default="research_outputs/p0_20261103_01/upstream")
+    parser.add_argument(
+        "--checkpoint",
+        default=os.getenv("MOMENT_DETR_CHECKPOINT", "research_outputs/p0_20261103_01/assets/M0_pretrained.ckpt"),
+    )
+    parser.add_argument(
+        "--checkpoint-sha256",
+        default=os.getenv("LUMAE_CHECKPOINT_SHA256", DEFAULT_M0_CHECKPOINT_SHA256),
+    )
+    parser.add_argument(
+        "--upstream-root",
+        default=os.getenv("MOMENT_DETR_ROOT", "research_outputs/p0_20261103_01/upstream"),
+    )
     parser.add_argument(
         "--clip-source-root",
         default=os.getenv(
@@ -501,7 +519,10 @@ def main() -> None:
             "E:/LUMAE/work/d1500/d1500_agent_20261106_01/feature_extractor_source",
         ),
     )
-    parser.add_argument("--clip-weights", default="local_data/cache/clip_weights/ViT-B-32.pt")
+    parser.add_argument(
+        "--clip-weights",
+        default=os.getenv("LUMAE_CLIP_WEIGHTS_PATH", "local_data/cache/clip_weights/ViT-B-32.pt"),
+    )
     parser.add_argument("--moment-detr-root", default=os.getenv("MOMENT_DETR_ROOT", ""))
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--repeats", type=int, default=5)
