@@ -152,3 +152,24 @@ def test_legacy_colab_shim_shares_single_canonical_app_and_runtime():
     assert legacy_shim.runtime.feature_cache is main.runtime.feature_cache
     assert legacy_shim.runtime._executor is main.runtime._executor
     assert legacy_shim.MANIFEST is MANIFEST
+
+
+def test_profile_runtime_uses_dynamic_external_imports_and_fails_closed_on_missing_cuda(monkeypatch):
+    """`profile_runtime.py` must avoid unresolved static upstream imports and reject unavailable CUDA."""
+    profile_path = BACKEND_ROOT / "scripts" / "profile_runtime.py"
+    mods = _imported_roots(profile_path)
+    assert not any(m.startswith(("moment_detr", "run_on_video")) for m in mods), (
+        f"Static unresolved external import found in profile_runtime.py: {mods}"
+    )
+
+    from backend.scripts import profile_runtime
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    fake_args = type(
+        "Args",
+        (),
+        {"video_a": "public/mock/perfume_ad.mp4", "video_b": "public/lumae-demo.mp4", "device": "cuda", "mode": "pinned"},
+    )()
+    with pytest.raises(RuntimeError, match="explicitly requested"):
+        profile_runtime.run_benchmark_suite(fake_args)
+
