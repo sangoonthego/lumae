@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0",
+  "environment": {
+    "mode": "pinned",
+    "device": "cpu",
+    "cuda_available": false,
+    "gpu_name": null,
+    "python_version": "3.13.2",
+    "torch_version": "2.8.0+cpu",
+    "cpu_count": 8,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checkpoint_sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+    "warmup_runs": 2,
+    "measured_runs": 10,
+    "videos": {
+      "video_a": {
+        "filename": "perfume_ad.mp4",
+        "sha256": "b8d8c1983a430133ae6c5215f32e9dedeeee627bdc13527c22912135f8e8ada4",
+        "bytes": 4654843,
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_b": {
+        "filename": "lumae-demo.mp4",
+        "sha256": "401bf3400b37d826c3faea6d02f769b12fa4864c1397b8413b07afb56dc7590c",
+        "bytes": 87715,
+        "duration_seconds": 30.0,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      }
+    }
+  },
+  "predeclared_tolerance": {
+    "atol": 0.0,
+    "rtol": 0.0
+  },
+  "all_passed": true,
+  "cases": {
+    "P1_videoA_single_query": {
+      "cold_cache_status": "miss",
+      "warm_cache_status": "hit",
+      "visual_tensor_shape": [
+        13,
+        512
+      ],
+      "visual_tensor_nbytes": 26624,
+      "reference_vs_adapter_disabled": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "reference_vs_cache_cold": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "reference_vs_cache_warm": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "sample_top1_reference": [
+        {
+          "start": 16.358436584472656,
+          "end": 26.0,
+          "confidence": 0.9951920509338379
+        }
+      ],
+      "sample_top1_warm": [
+        {
+          "start": 16.358436584472656,
+          "end": 26.0,
+          "confidence": 0.9951920509338379
+        }
+      ]
+    },
+    "P2_videoA_multi_3_queries": {
+      "cold_cache_status": "miss",
+      "warm_cache_status": "hit",
+      "visual_tensor_shape": [
+        13,
+        512
+      ],
+      "visual_tensor_nbytes": 26624,
+      "reference_vs_adapter_disabled": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "reference_vs_cache_cold": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "reference_vs_cache_warm": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "sample_top1_reference": [
+        {
+          "start": 14.414498329162598,
+          "end": 25.9993896484375,
+          "confidence": 0.9851173162460327
+        },
+        {
+          "start": 16.358436584472656,
+          "end": 26.0,
+          "confidence": 0.9951920509338379
+        },
+        {
+          "start": 14.024744987487793,
+          "end": 26.0,
+          "confidence": 0.9826070666313171
+        }
+      ],
+      "sample_top1_warm": [
+        {
+          "start": 14.414498329162598,
+          "end": 25.9993896484375,
+          "confidence": 0.9851173162460327
+        },
+        {
+          "start": 16.358436584472656,
+          "end": 26.0,
+          "confidence": 0.9951920509338379
+        },
+        {
+          "start": 14.024744987487793,
+          "end": 26.0,
+          "confidence": 0.9826070666313171
+        }
+      ]
+    },
+    "P3_videoB_single_query": {
+      "cold_cache_status": "miss",
+      "warm_cache_status": "hit",
+      "visual_tensor_shape": [
+        15,
+        512
+      ],
+      "visual_tensor_nbytes": 30720,
+      "reference_vs_adapter_disabled": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "reference_vs_cache_cold": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "reference_vs_cache_warm": {
+        "passed": true,
+        "max_span_abs_diff": 0.0,
+        "max_confidence_abs_diff": 0.0,
+        "max_saliency_abs_diff": 0.0,
+        "top1_match": true,
+        "query_order_preserved": true,
+        "negative_saliency_preserved": true
+      },
+      "sample_top1_reference": [
+        {
+          "start": 18.0635986328125,
+          "end": 24.037214279174805,
+          "confidence": 0.9965786337852478
+        }
+      ],
+      "sample_top1_warm": [
+        {
+          "start": 18.0635986328125,
+          "end": 24.037214279174805,
+          "confidence": 0.9965786337852478
+        }
+      ]
+    }
+  }
+}

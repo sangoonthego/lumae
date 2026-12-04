@@ -1,7 +1,7 @@
 # Lumae Offline Data Processing Subsystem (`data_process/`)
 
 ## 1. Purpose
-The `data_process/` subsystem provides CPU-only, offline dataset preparation and validation for Lumae research. It establishes a rigorous boundary between offline research preparation and the online product serving layer (`src/`, `backend/colab/`), preventing training logic from polluting the Next.js frontend or FastAPI inference engine.
+The `data_process/` subsystem provides CPU-only, offline dataset preparation and validation for Lumae research. It establishes a rigorous boundary between offline research preparation and the online product serving layer (`src/`, `backend/`), preventing training logic from polluting the Next.js frontend or FastAPI inference engine.
 
 ```
 RAW ANNOTATIONS

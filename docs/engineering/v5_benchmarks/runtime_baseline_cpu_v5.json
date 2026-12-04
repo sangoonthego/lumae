@@ -1,0 +1,692 @@
+{
+  "schema_version": "1.0",
+  "variant": "baseline_cache_disabled",
+  "environment": {
+    "mode": "pinned",
+    "device": "cpu",
+    "cuda_available": false,
+    "gpu_name": null,
+    "python_version": "3.13.2",
+    "torch_version": "2.8.0+cpu",
+    "cpu_count": 8,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "checkpoint_sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+    "warmup_runs": 2,
+    "measured_runs": 10,
+    "videos": {
+      "video_a": {
+        "filename": "perfume_ad.mp4",
+        "sha256": "b8d8c1983a430133ae6c5215f32e9dedeeee627bdc13527c22912135f8e8ada4",
+        "bytes": 4654843,
+        "duration_seconds": 25.0,
+        "width": 960,
+        "height": 540,
+        "codec": "h264"
+      },
+      "video_b": {
+        "filename": "lumae-demo.mp4",
+        "sha256": "401bf3400b37d826c3faea6d02f769b12fa4864c1397b8413b07afb56dc7590c",
+        "bytes": 87715,
+        "duration_seconds": 30.0,
+        "width": 1280,
+        "height": 720,
+        "codec": "h264"
+      }
+    }
+  },
+  "startup_timings_ms": {
+    "checkpoint_verify_ms": 36.1,
+    "model_load_ms": 168.09,
+    "clip_init_ms": 2848.06,
+    "warmup_ms": 78.08
+  },
+  "scenarios": {
+    "B1_new_video_1q_cold_cache": {
+      "description": "New video, 1 query (cold feature cache vs uncached baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 1,
+      "total_ms": {
+        "n": 5,
+        "median_ms": 1755.69,
+        "mean_ms": 1753.9,
+        "min_ms": 1550.86,
+        "max_ms": 1966.61,
+        "stdev_ms": 147.28,
+        "raw_ms": [
+          1737.62,
+          1966.61,
+          1550.86,
+          1755.69,
+          1758.73
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 5,
+        "median_ms": 1652.59,
+        "mean_ms": 1639.39,
+        "min_ms": 1426.84,
+        "max_ms": 1820.63,
+        "stdev_ms": 140.48,
+        "raw_ms": [
+          1652.59,
+          1820.63,
+          1426.84,
+          1631.48,
+          1665.43
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 5,
+        "median_ms": 106.88,
+        "mean_ms": 101.4,
+        "min_ms": 75.62,
+        "max_ms": 130.64,
+        "stdev_ms": 22.53,
+        "raw_ms": [
+          75.62,
+          130.64,
+          111.77,
+          106.88,
+          82.07
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 5,
+        "median_ms": 11.01,
+        "mean_ms": 11.67,
+        "min_ms": 7.99,
+        "max_ms": 15.01,
+        "stdev_ms": 2.96,
+        "raw_ms": [
+          7.99,
+          14.35,
+          11.01,
+          15.01,
+          9.99
+        ]
+      },
+      "invocations": {
+        "decode_visual": 5,
+        "text_encode": 5,
+        "grounding": 5
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B2_same_video_diff_query_warm": {
+      "description": "Same video, different query across requests (warm hit vs baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 1,
+      "total_ms": {
+        "n": 10,
+        "median_ms": 1531.38,
+        "mean_ms": 1711.35,
+        "min_ms": 1290.24,
+        "max_ms": 3347.9,
+        "stdev_ms": 599.7,
+        "raw_ms": [
+          1290.24,
+          1362.8,
+          1558.82,
+          1903.17,
+          1616.04,
+          3347.9,
+          1404.22,
+          1495.15,
+          1631.23,
+          1503.93
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 1460.38,
+        "mean_ms": 1626.41,
+        "min_ms": 1218.77,
+        "max_ms": 3272.39,
+        "stdev_ms": 600.74,
+        "raw_ms": [
+          1218.77,
+          1245.97,
+          1481.11,
+          1790.66,
+          1536.7,
+          3272.39,
+          1345.57,
+          1407.78,
+          1525.49,
+          1439.66
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 67.96,
+        "mean_ms": 74.34,
+        "min_ms": 50.51,
+        "max_ms": 105.64,
+        "stdev_ms": 18.31,
+        "raw_ms": [
+          63.01,
+          105.64,
+          68.4,
+          99.41,
+          67.51,
+          66.18,
+          50.51,
+          76.59,
+          89.72,
+          56.38
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 8.8,
+        "mean_ms": 9.13,
+        "min_ms": 6.94,
+        "max_ms": 14.57,
+        "stdev_ms": 2.3,
+        "raw_ms": [
+          7.5,
+          9.7,
+          7.63,
+          9.27,
+          10.7,
+          8.34,
+          7.02,
+          9.63,
+          14.57,
+          6.94
+        ]
+      },
+      "invocations": {
+        "decode_visual": 10,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B3_same_video_same_query_warm": {
+      "description": "Same video, identical repeated query (warm hit vs baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 1,
+      "total_ms": {
+        "n": 10,
+        "median_ms": 1589.53,
+        "mean_ms": 1773.74,
+        "min_ms": 1404.98,
+        "max_ms": 2722.87,
+        "stdev_ms": 438.94,
+        "raw_ms": [
+          1577.32,
+          1407.35,
+          1491.53,
+          1404.98,
+          2072.56,
+          2722.87,
+          2280.5,
+          1567.22,
+          1611.31,
+          1601.74
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 1504.68,
+        "mean_ms": 1660.78,
+        "min_ms": 1325.37,
+        "max_ms": 2630.47,
+        "stdev_ms": 420.87,
+        "raw_ms": [
+          1502.28,
+          1335.04,
+          1415.87,
+          1325.37,
+          1686.14,
+          2630.47,
+          2188.7,
+          1489.14,
+          1507.08,
+          1527.67
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 69.58,
+        "mean_ms": 100.76,
+        "min_ms": 64.0,
+        "max_ms": 368.05,
+        "stdev_ms": 94.15,
+        "raw_ms": [
+          65.82,
+          64.0,
+          65.41,
+          70.23,
+          368.05,
+          82.07,
+          81.59,
+          68.93,
+          75.94,
+          65.54
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 8.61,
+        "mean_ms": 10.67,
+        "min_ms": 7.27,
+        "max_ms": 26.38,
+        "stdev_ms": 5.91,
+        "raw_ms": [
+          7.83,
+          7.27,
+          9.17,
+          8.31,
+          14.59,
+          9.0,
+          8.9,
+          7.92,
+          26.38,
+          7.33
+        ]
+      },
+      "invocations": {
+        "decode_visual": 10,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B4_same_video_multi_3q_warm": {
+      "description": "Same video, 3 queries within one request (warm hit vs baseline)",
+      "video": "perfume_ad.mp4",
+      "query_count": 3,
+      "total_ms": {
+        "n": 10,
+        "median_ms": 1930.07,
+        "mean_ms": 1921.44,
+        "min_ms": 1609.84,
+        "max_ms": 2346.75,
+        "stdev_ms": 215.0,
+        "raw_ms": [
+          1842.76,
+          2126.49,
+          1986.05,
+          1958.57,
+          1901.58,
+          1785.79,
+          1983.35,
+          1673.19,
+          1609.84,
+          2346.75
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 1648.92,
+        "mean_ms": 1642.22,
+        "min_ms": 1442.08,
+        "max_ms": 1872.17,
+        "stdev_ms": 161.62,
+        "raw_ms": [
+          1486.36,
+          1460.09,
+          1790.75,
+          1774.49,
+          1674.24,
+          1623.61,
+          1796.95,
+          1501.43,
+          1442.08,
+          1872.17
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 172.75,
+        "mean_ms": 256.9,
+        "min_ms": 146.06,
+        "max_ms": 615.86,
+        "stdev_ms": 160.1,
+        "raw_ms": [
+          329.6,
+          615.86,
+          175.96,
+          165.9,
+          205.93,
+          146.06,
+          169.54,
+          155.9,
+          152.3,
+          451.96
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 16.11,
+        "mean_ms": 20.14,
+        "min_ms": 13.62,
+        "max_ms": 48.34,
+        "stdev_ms": 10.49,
+        "raw_ms": [
+          24.51,
+          48.34,
+          17.02,
+          15.19,
+          19.47,
+          14.37,
+          14.73,
+          14.05,
+          13.62,
+          20.15
+        ]
+      },
+      "invocations": {
+        "decode_visual": 10,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B5_diff_video_same_query_miss": {
+      "description": "Different video, same query (cache miss after Video A cached)",
+      "video": "lumae-demo.mp4",
+      "query_count": 1,
+      "total_ms": {
+        "n": 5,
+        "median_ms": 1982.19,
+        "mean_ms": 1962.26,
+        "min_ms": 1569.02,
+        "max_ms": 2368.09,
+        "stdev_ms": 370.53,
+        "raw_ms": [
+          1569.02,
+          1607.69,
+          2284.32,
+          2368.09,
+          1982.19
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 5,
+        "median_ms": 1894.75,
+        "mean_ms": 1857.31,
+        "min_ms": 1486.46,
+        "max_ms": 2235.75,
+        "stdev_ms": 343.45,
+        "raw_ms": [
+          1486.46,
+          1527.64,
+          2141.94,
+          2235.75,
+          1894.75
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 5,
+        "median_ms": 77.98,
+        "mean_ms": 92.66,
+        "min_ms": 69.57,
+        "max_ms": 125.17,
+        "stdev_ms": 26.74,
+        "raw_ms": [
+          72.48,
+          69.57,
+          125.17,
+          118.09,
+          77.98
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 5,
+        "median_ms": 9.28,
+        "mean_ms": 10.94,
+        "min_ms": 8.18,
+        "max_ms": 15.82,
+        "stdev_ms": 3.25,
+        "raw_ms": [
+          8.71,
+          9.28,
+          15.82,
+          12.72,
+          8.18
+        ]
+      },
+      "invocations": {
+        "decode_visual": 5,
+        "text_encode": 5,
+        "grounding": 5
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B6_longer_video_30s_warm": {
+      "description": "Longer approved development video (30s, 15 frames, warm hit vs baseline)",
+      "video": "lumae-demo.mp4",
+      "query_count": 1,
+      "total_ms": {
+        "n": 10,
+        "median_ms": 2065.22,
+        "mean_ms": 2067.16,
+        "min_ms": 1913.06,
+        "max_ms": 2242.95,
+        "stdev_ms": 127.75,
+        "raw_ms": [
+          2242.95,
+          2238.07,
+          1921.26,
+          2077.52,
+          2159.16,
+          2152.84,
+          1931.36,
+          1913.06,
+          2052.93,
+          1982.45
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 10,
+        "median_ms": 1946.68,
+        "mean_ms": 1942.78,
+        "min_ms": 1776.2,
+        "max_ms": 2119.1,
+        "stdev_ms": 124.19,
+        "raw_ms": [
+          2087.19,
+          2119.1,
+          1809.54,
+          1951.98,
+          2031.46,
+          2040.22,
+          1814.76,
+          1776.2,
+          1941.39,
+          1855.99
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 10,
+        "median_ms": 108.78,
+        "mean_ms": 107.46,
+        "min_ms": 94.25,
+        "max_ms": 135.28,
+        "stdev_ms": 12.41,
+        "raw_ms": [
+          135.28,
+          107.5,
+          94.41,
+          110.76,
+          110.05,
+          95.5,
+          101.23,
+          115.09,
+          94.25,
+          110.49
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 10,
+        "median_ms": 13.34,
+        "mean_ms": 13.48,
+        "min_ms": 10.12,
+        "max_ms": 20.23,
+        "stdev_ms": 2.87,
+        "raw_ms": [
+          14.74,
+          10.12,
+          11.59,
+          13.09,
+          13.58,
+          14.3,
+          11.01,
+          20.23,
+          11.52,
+          14.64
+        ]
+      },
+      "invocations": {
+        "decode_visual": 10,
+        "text_encode": 10,
+        "grounding": 10
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B7_same_bytes_diff_filename_warm": {
+      "description": "Identical video bytes under different filename (content-addressed warm hit)",
+      "video": "renamed_perfume_copy.mp4",
+      "query_count": 1,
+      "total_ms": {
+        "n": 5,
+        "median_ms": 2467.1,
+        "mean_ms": 2743.7,
+        "min_ms": 2144.76,
+        "max_ms": 3753.8,
+        "stdev_ms": 640.56,
+        "raw_ms": [
+          3753.8,
+          2973.66,
+          2379.19,
+          2467.1,
+          2144.76
+        ]
+      },
+      "visual_extract_ms": {
+        "n": 5,
+        "median_ms": 2253.09,
+        "mean_ms": 2571.59,
+        "min_ms": 2030.33,
+        "max_ms": 3544.02,
+        "stdev_ms": 609.54,
+        "raw_ms": [
+          3544.02,
+          2779.64,
+          2253.09,
+          2250.89,
+          2030.33
+        ]
+      },
+      "clip_text_encode_ms": {
+        "n": 5,
+        "median_ms": 169.99,
+        "mean_ms": 152.76,
+        "min_ms": 100.89,
+        "max_ms": 203.12,
+        "stdev_ms": 45.7,
+        "raw_ms": [
+          181.71,
+          169.99,
+          108.11,
+          203.12,
+          100.89
+        ]
+      },
+      "tef_and_forward_ms": {
+        "n": 5,
+        "median_ms": 16.48,
+        "mean_ms": 17.79,
+        "min_ms": 10.71,
+        "max_ms": 26.74,
+        "stdev_ms": 6.73,
+        "raw_ms": [
+          26.74,
+          22.47,
+          16.48,
+          10.71,
+          12.55
+        ]
+      },
+      "invocations": {
+        "decode_visual": 5,
+        "text_encode": 5,
+        "grounding": 5
+      },
+      "memory": {
+        "allocated_mb": null,
+        "reserved_mb": null,
+        "peak_allocated_mb": null,
+        "peak_reserved_mb": null
+      }
+    },
+    "B9_alternating_under_pressure": {
+      "description": "Alternating Video A / Video B under max_entries=1 cache pressure",
+      "total_ms": {
+        "n": 4,
+        "median_ms": 2227.98,
+        "mean_ms": 2259.37,
+        "min_ms": 2102.23,
+        "max_ms": 2479.29,
+        "stdev_ms": 166.21,
+        "raw_ms": [
+          2290.64,
+          2165.32,
+          2102.23,
+          2479.29
+        ]
+      }
+    }
+  },
+  "http_loopback_b8": {
+    "http_uncached_baseline": {
+      "n": 5,
+      "median_ms": 2087.14,
+      "mean_ms": 2135.43,
+      "min_ms": 1981.39,
+      "max_ms": 2321.06,
+      "stdev_ms": 140.05,
+      "raw_ms": [
+        2321.06,
+        2238.11,
+        2049.46,
+        1981.39,
+        2087.14
+      ]
+    },
+    "video_bytes": 4654843
+  }
+}

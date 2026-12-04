@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0",
+  "package_name": "LUMAE_V5_2_COLAB_GPU_VERIFICATION",
+  "canonical_entrypoint": "backend.app.main:app",
+  "preserves_historical_manifests": [
+    "docs/engineering/colab_v4_1_asset_manifest.json",
+    "docs/engineering/colab_v5_asset_manifest.json"
+  ],
+  "pinned_upstream_repo": "https://github.com/jayleicn/moment_detr.git",
+  "pinned_upstream_commit": "b7e553ac3b0c898ee6b85e03ee507c064eab89ca",
+  "gpu_results_status": "PENDING_COLAB_GPU_EXECUTION",
+  "assets": [
+    {
+      "local_path": "backend/app/main.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/main.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 2726,
+      "sha256": "e6e18028d7f6c9f73583cd40cbb5c941e2243d7a73e1284fedc393fa31feb163",
+      "note": "Canonical FastAPI composition root"
+    },
+    {
+      "local_path": "backend/app/config.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/config.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 15141,
+      "sha256": "d22279b1a2f30060ddb3cc67172ae22e47c76adb65aa5aa53de5226c29c52e08",
+      "note": "Canonical environment config & startup validation"
+    },
+    {
+      "local_path": "backend/app/errors.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/errors.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 650,
+      "sha256": "127aa55055b0b10720e1b1d6750f5c3a62aae2a9048777cfddc1c270b424a895",
+      "note": "Framework-independent ApiFailure error model"
+    },
+    {
+      "local_path": "backend/app/manifest.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/manifest.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 1179,
+      "sha256": "659628d54393ccae8307fd6b223d9ddeddc8facd7a0857ebaf4cad1439f47cf6",
+      "note": "Package-safe frozen model manifest loader"
+    },
+    {
+      "local_path": "backend/app/api/routes.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/api/routes.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 3978,
+      "sha256": "aa4ff78373da2cf8d2e181099871d507789882ec6958143979dd12fb6e54b0a5",
+      "note": "API v1 HTTP routes"
+    },
+    {
+      "local_path": "backend/app/api/errors.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/api/errors.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 2102,
+      "sha256": "73751e0c4f9ef24c2d5e12c2efa8696f0897c7cdd930b04bd68341148014f5dd",
+      "note": "HTTP error serialization & exception handlers"
+    },
+    {
+      "local_path": "backend/app/api/middleware.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/api/middleware.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 3027,
+      "sha256": "cf249370730210bdb7be763cab2c27f2cd470a836bbd8bbba1f9c8230141fb3d",
+      "note": "Streaming & ingress 413 body limit middleware"
+    },
+    {
+      "local_path": "backend/app/api/security.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/api/security.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 1559,
+      "sha256": "5ee2a184ed34202f9adb09ee36842c77b55650b98a79ad639b67ccb8a7d73713",
+      "note": "Bearer/API-key auth & auth-scope derivation"
+    },
+    {
+      "local_path": "backend/app/api/validation.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/api/validation.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 2711,
+      "sha256": "48948b0cbad2032f594118b3fa41cdf352161021755aefa347bd59f2ea6c26e2",
+      "note": "Query JSON and upload validation"
+    },
+    {
+      "local_path": "backend/app/services/analysis.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/services/analysis.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 4236,
+      "sha256": "8ffd64adfea99bb541d77f32a868a66804cb206488521a4674ee5a2fe660929f",
+      "note": "Analysis workflow orchestration service"
+    },
+    {
+      "local_path": "backend/app/services/predictions.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/services/predictions.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 5374,
+      "sha256": "792909de4a98a309f8925416a5371c22908a2873af24133608ffdf6ee840be10",
+      "note": "Schema 1.0 prediction adaptation & interpretation"
+    },
+    {
+      "local_path": "backend/app/inference/runtime.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/inference/runtime.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 15196,
+      "sha256": "48213ca4618b3073987ac62e43e9c1270a19452a818323e9fb3931aeb9290def",
+      "note": "Single-worker ModelRuntime with timeout recovery"
+    },
+    {
+      "local_path": "backend/app/inference/moment_detr.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/inference/moment_detr.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 6285,
+      "sha256": "b64ae0201f8cff15c0e85fbb26c2c1d939304f48c4fedc0e7675944e22e93566",
+      "note": "Safe weights_only=True Moment-DETR & pinned loaders"
+    },
+    {
+      "local_path": "backend/app/inference/adapter.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/inference/adapter.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 20111,
+      "sha256": "bb8b835744c8003472fba3afa8b3cc36f4d0fb2f3d6f59b764228ace9f6ef72c",
+      "note": "V5 CachedMomentDETRAdapter"
+    },
+    {
+      "local_path": "backend/app/inference/feature_cache.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/inference/feature_cache.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 12857,
+      "sha256": "ec7dea473b3a1b25284379e1aba0c836b46d55c94f2a6c68367dd96627044005",
+      "note": "V5 bounded LRU+TTL auth-scoped VisualFeatureCache"
+    },
+    {
+      "local_path": "backend/app/infrastructure/checkpoint.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/infrastructure/checkpoint.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 1372,
+      "sha256": "fcbe2d60c52587980b9f9216882048f9646fcb0d09bb6c347c8b13e1be6cbbf8",
+      "note": "SHA-256 checkpoint integrity verification"
+    },
+    {
+      "local_path": "backend/app/infrastructure/device.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/infrastructure/device.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 1816,
+      "sha256": "e2df27f977b8496cf22d3c731b7b65c47dd0755bfa498aa2f7580657abfd941a",
+      "note": "Explicit cpu/cuda/auto device resolution"
+    },
+    {
+      "local_path": "backend/app/infrastructure/video.py",
+      "colab_or_drive_destination": "/content/lumae/backend/app/infrastructure/video.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 4613,
+      "sha256": "72b1eeb7cc277ff83dc3636dc4137a9ffd8e1c5cf3c4eda02ee2f586fba2966d",
+      "note": "ffprobe/ffmpeg video utilities & temp-file cleanup"
+    },
+    {
+      "local_path": "backend/manifests/model_manifest.json",
+      "colab_or_drive_destination": "/content/lumae/backend/manifests/model_manifest.json",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 610,
+      "sha256": "0374395935306688207c4b7f221f6db2306dc12f060401a8335ab9b8f163cf1e",
+      "note": "Frozen schema 1.0 M0 manifest + QVHighlights benchmark"
+    },
+    {
+      "local_path": "backend/requirements.txt",
+      "colab_or_drive_destination": "/content/lumae/backend/requirements.txt",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 521,
+      "sha256": "cf66799802bd3447ea7dca25e4f2eb2bae11744252bff24e2531ae811a45d2fb",
+      "note": "Thin serving requirements synced with pyproject.toml"
+    },
+    {
+      "local_path": "backend/scripts/profile_runtime.py",
+      "colab_or_drive_destination": "/content/lumae/backend/scripts/profile_runtime.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 22558,
+      "sha256": "173390bd425585a5d7671587f47a8826fd79f34c8c75f4462a24dffa33643f87",
+      "note": "Stage-instrumented runtime profiler CLI"
+    },
+    {
+      "local_path": "backend/scripts/benchmark_v5.py",
+      "colab_or_drive_destination": "/content/lumae/backend/scripts/benchmark_v5.py",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 28075,
+      "sha256": "7415d468bd7098ef85b06c9f3a631c2d3c028b2e1c15bc529b279d884a92ff72",
+      "note": "Interleaved CPU/GPU parity & benchmark CLI"
+    },
+    {
+      "local_path": "backend/deployments/colab/LUMAE_V5_2_Colab_GPU_Verification.ipynb",
+      "colab_or_drive_destination": "/content/drive/MyDrive/CV_Lumae/notebooks/LUMAE_V5_2_Colab_GPU_Verification.ipynb",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 11736,
+      "sha256": "d084ad67584ee87ac0b0304209f66c38670e35b534aace7c36dcec2c7656f5fd",
+      "note": "V5.2 canonical Colab GPU verification notebook"
+    },
+    {
+      "local_path": "research_outputs/p0_20261103_01/assets/M0_pretrained.ckpt",
+      "colab_or_drive_destination": "/content/drive/MyDrive/CV_Lumae/checkpoints/moment_detr/pretrained/model_best.ckpt",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 16952721,
+      "sha256": "ad5facec03008800536466c7d33f9232c3db2b71a1bd445073957bd6f4d0edbf",
+      "note": "Approved M0 baseline Moment-DETR checkpoint"
+    },
+    {
+      "local_path": "local_data/cache/clip_weights/ViT-B-32.pt",
+      "colab_or_drive_destination": "/root/.cache/clip/ViT-B-32.pt",
+      "required": false,
+      "exists_locally": true,
+      "size_bytes": 353976522,
+      "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "note": "Optional offline CLIP ViT-B/32 weights"
+    },
+    {
+      "local_path": "public/mock/perfume_ad.mp4",
+      "colab_or_drive_destination": "/content/lumae/public/mock/perfume_ad.mp4",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 4654843,
+      "sha256": "b8d8c1983a430133ae6c5215f32e9dedeeee627bdc13527c22912135f8e8ada4",
+      "note": "Approved 25s dev fixture (Video A)"
+    },
+    {
+      "local_path": "public/lumae-demo.mp4",
+      "colab_or_drive_destination": "/content/lumae/public/lumae-demo.mp4",
+      "required": true,
+      "exists_locally": true,
+      "size_bytes": 87715,
+      "sha256": "401bf3400b37d826c3faea6d02f769b12fa4864c1397b8413b07afb56dc7590c",
+      "note": "Approved 30s dev fixture (Video B)"
+    }
+  ]
+}
