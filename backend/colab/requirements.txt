@@ -1,9 +1,0 @@
-# Core FastAPI serving adapter dependencies
-fastapi>=0.115,<1
-uvicorn>=0.30,<1
-python-multipart>=0.0.9,<1
-
-# Note: Real GPU inference on Colab additionally requires the pinned Moment-DETR
-# runtime stack (torch, numpy, clip/ftfy/regex, ffmpeg-python, easydict) already
-# provided or installed in the Colab GPU runtime. Local contract tests require
-# pytest and httpx.

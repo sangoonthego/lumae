@@ -41,10 +41,13 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["data_process*", "experiments*", "backend*"]
-exclude = ["data_process.tests*"]
+exclude = ["data_process.tests*", "backend.tests*"]
+
+[tool.setuptools.package-data]
+backend = ["manifests/*.json"]
 
 [tool.pytest.ini_options]
-testpaths = ["data_process/tests", "backend/colab"]
+testpaths = ["data_process/tests", "backend/tests"]
 python_files = ["test_*.py"]
 norecursedirs = [
   ".git",
@@ -72,6 +75,7 @@ exclude = [
   "local_data",
   "audit_outputs",
   "Source Code",
+  "backend/colab/*.ipynb",
 ]
 
 [tool.ruff.lint]
