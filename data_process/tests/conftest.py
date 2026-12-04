@@ -1,7 +1,7 @@
 """Shared fixtures for data_process tests.
 
 The autouse write-guard fixture is registered once at repository root (conftest.py)
-so all test suites (data_process/tests and backend/colab) share one non-conflicting
+so all test suites (data_process/tests and backend/tests) share one non-conflicting
 guard. This module re-exports REPO_ROOT, PROTECTED, and protected_path for backward
 compatibility with existing tests.
 """

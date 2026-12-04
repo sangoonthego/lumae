@@ -65,7 +65,7 @@ test('TemporalWindow parser accepts named fields and rejects tuples and invalid 
 
 test('ModelInfoResponse parser owns the complete benchmark independently of analysis', () => {
   const info = parseModelInfoResponse(mockModelInfoWire);
-  const backendManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../backend/colab/model_manifest.json'), 'utf8'));
+  const backendManifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../backend/manifests/model_manifest.json'), 'utf8'));
   assert.equal(parseModelInfoResponse(backendManifest).model.id, info.model.id);
   assert.equal(info.schemaVersion, '1.0');
   assert.equal(info.model.stage, 'baseline');
